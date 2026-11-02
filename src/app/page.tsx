@@ -31,7 +31,7 @@ export default function Home() {
 
   // Indian & Bollywood Blockbusters
   const indianBlockbusters = MOVIES_DATABASE.filter((m) =>
-    ["jawan", "rrr", "animal", "kgf-chapter-2", "3-idiots", "dangal", "baahubali-2", "mirzapur", "sacred-games", "panchayat", "farzi"].includes(m.id)
+    ["baththa", "jawan", "rrr", "animal", "kgf-chapter-2", "3-idiots", "dangal", "baahubali-2", "mirzapur", "sacred-games", "panchayat", "farzi"].includes(m.id)
   );
 
   // Top Web Series

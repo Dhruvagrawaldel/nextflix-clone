@@ -22,6 +22,26 @@ export interface MovieItem {
 
 export const MOVIES_DATABASE: MovieItem[] = [
   {
+    id: "baththa",
+    tmdbId: "tt44090278",
+    title: "Baththa",
+    displayTitle: "B A T H T H A",
+    description: "In late-1980s Madras, feared local gangster Baththavachalam 'Baththa' is accidentally locked inside a school restroom by an eight-year-old boy. Trapped and stripped of his power, an unexpected bond forms between the hardened gangster and the timid boy.",
+    bannerUrl: "https://img.youtube.com/vi/fLnMzPk_p_M/maxresdefault.jpg",
+    posterUrl: "https://upload.wikimedia.org/wikipedia/en/d/d6/Baththa_poster.jpg",
+    year: 2026,
+    rating: "94%",
+    duration: "2h 18m",
+    genres: ["Comedy", "Drama", "Crime"],
+    type: "movie",
+    director: "Balaji Tharaneetharan",
+    cast: ["Vijay Sethupathi", "Master Sai Prithviraj", "Lijomol Jose", "Santhy Balachandran"],
+    platform: "Netflix",
+    top10Rank: "#1 in Movies",
+    certificate: "UA",
+    trailerYoutubeId: "fLnMzPk_p_M",
+  },
+  {
     id: "tenzing",
     tmdbId: 1284000,
     title: "Tenzing",
