@@ -1,0 +1,100 @@
+import Hero from "@/components/Hero";
+import MovieRow from "@/components/MovieRow";
+import ContinueWatchingRow from "@/components/ContinueWatchingRow";
+import StudiosPlatformsRow from "@/components/StudiosPlatformsRow";
+import Top10Row from "@/components/Top10Row";
+import PopularGenresRow from "@/components/PopularGenresRow";
+import { MOVIES_DATABASE } from "@/data/movies";
+
+export default function Home() {
+  const featuredMovie = MOVIES_DATABASE[0]; // Interstellar
+
+  // Continue Watching — pick a mix of movies and TV shows
+  const continueWatching = [
+    MOVIES_DATABASE[0],  // Interstellar
+    MOVIES_DATABASE[3],  // Oppenheimer
+    MOVIES_DATABASE[5],  // Avengers: Endgame
+    MOVIES_DATABASE[7],  // Titanic
+    MOVIES_DATABASE[14], // Spider-Man: No Way Home
+    MOVIES_DATABASE[10], // John Wick 4
+    MOVIES_DATABASE[6],  // Dune: Part Two
+  ].map((m, i) => ({
+    ...m,
+    progress: [35, 62, 80, 15, 48, 90, 55][i],
+  }));
+
+  // Top 10 TV Shows Today
+  const top10TV = MOVIES_DATABASE.filter((m) => m.type === "tv").slice(0, 10);
+
+  // Trending Now
+  const trending = MOVIES_DATABASE.slice(0, 16);
+
+  // Indian & Bollywood Blockbusters
+  const indianBlockbusters = MOVIES_DATABASE.filter((m) =>
+    ["jawan", "rrr", "animal", "kgf-chapter-2", "3-idiots", "dangal", "baahubali-2", "mirzapur", "sacred-games", "panchayat", "farzi"].includes(m.id)
+  );
+
+  // Top Web Series
+  const webSeries = MOVIES_DATABASE.filter((m) => m.type === "tv");
+
+  // All Movies & Blockbusters
+  const blockbusters = MOVIES_DATABASE.filter((m) => m.type !== "tv").slice(0, 16);
+
+  // Cinema Legends & Top Rated
+  const cinemaLegends = MOVIES_DATABASE.filter((m) =>
+    ["the-godfather", "the-shawshank-redemption", "the-dark-knight", "pulp-fiction", "fight-club", "the-matrix", "gladiator", "interstellar", "inception", "parasite"].includes(m.id)
+  );
+
+  // Action & Thrillers
+  const actionThrillers = MOVIES_DATABASE.filter(
+    (m) => m.genres.includes("Action") || m.genres.includes("Thriller") || m.genres.includes("Crime")
+  ).slice(0, 16);
+
+  // Sci-Fi, Fantasy & Anime
+  const sciFiAnime = MOVIES_DATABASE.filter(
+    (m) => m.genres.includes("Sci-Fi") || m.genres.includes("Animation") || m.genres.includes("Fantasy")
+  ).slice(0, 16);
+
+  return (
+    <div className="pb-24 bg-background min-h-screen">
+      <Hero movie={featuredMovie} />
+
+      <div className="relative z-30 flex flex-col gap-8 md:gap-10 mt-2 md:mt-4">
+        {/* Continue Watching Movies */}
+        <ContinueWatchingRow
+          title="Continue Watching Movies"
+          items={continueWatching}
+        />
+
+        {/* Studios & Platforms */}
+        <StudiosPlatformsRow />
+
+        {/* Top 10 TV Shows Today */}
+        <Top10Row title="Top 10 TV Shows Today" items={top10TV} />
+
+        {/* Indian & Bollywood Hits */}
+        {indianBlockbusters.length > 0 && (
+          <MovieRow title="🇮🇳 Blockbuster Indian Movies &amp; Series" movies={indianBlockbusters} />
+        )}
+
+        {/* Acclaimed Global Web Series */}
+        <MovieRow title="📺 Acclaimed Global Web Series" movies={webSeries} />
+
+        {/* Popular Genres */}
+        <PopularGenresRow />
+
+        {/* Trending Now */}
+        <MovieRow title="🔥 Trending Worldwide" movies={trending} />
+
+        {/* Top Rated Blockbusters */}
+        <MovieRow title="⭐ All-Time Legendary Cinema" movies={cinemaLegends} />
+
+        {/* Action & Thrillers */}
+        <MovieRow title="💥 Action &amp; Crime Thrillers" movies={actionThrillers} />
+
+        {/* Sci-Fi & Anime */}
+        <MovieRow title="🌌 Sci-Fi, Fantasy &amp; Anime" movies={sciFiAnime} />
+      </div>
+    </div>
+  );
+}
