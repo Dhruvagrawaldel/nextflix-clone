@@ -41,7 +41,7 @@ export default async function MovieDetailsPage({
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Banner Section */}
-      <div className="relative w-full h-[60vh] md:h-[75vh]">
+      <div className="relative w-full h-[60vh] md:h-[75vh] overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
         <Image
@@ -113,7 +113,7 @@ export default async function MovieDetailsPage({
       </div>
 
       {/* Details Section */}
-      <div className="px-4 md:px-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative z-20 mt-8">
+      <div className="px-4 md:px-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative z-20 mt-8 bg-background">
         <div className="md:col-span-2 space-y-4">
           <h2 className="text-xl font-bold text-white">Storyline</h2>
           <p className="text-gray-300 text-base md:text-lg leading-relaxed">
