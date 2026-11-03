@@ -30,7 +30,7 @@ export default function AnimePage() {
 
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(query.trim())}`);
+      const res = await fetch(`/api/search?q=${encodeURIComponent(query.trim())}&type=anime`);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.results)) {

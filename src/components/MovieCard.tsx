@@ -13,6 +13,8 @@ export interface MovieCardData {
   tmdbId?: string | number;
   title: string;
   posterUrl: string;
+  bannerUrl?: string;
+  description?: string;
   match?: string;
   duration?: string;
   genres?: string[];
@@ -37,7 +39,13 @@ export default function MovieCard({ movie }: MovieCardProps) {
 
   const effectiveTmdbId = movie.tmdbId || movie.id;
 
-  const cardHref = `/movie/${movie.id}?type=${movie.type || "movie"}&title=${encodeURIComponent(movie.title)}&poster=${encodeURIComponent(movie.posterUrl)}`;
+  const cardHref = `/movie/${movie.id}?type=${movie.type || "movie"}&title=${encodeURIComponent(
+    movie.title
+  )}&poster=${encodeURIComponent(movie.posterUrl || "")}${
+    movie.bannerUrl ? `&banner=${encodeURIComponent(movie.bannerUrl)}` : ""
+  }${movie.year ? `&year=${movie.year}` : ""}${
+    movie.description ? `&overview=${encodeURIComponent(movie.description)}` : ""
+  }`;
 
   return (
     <>

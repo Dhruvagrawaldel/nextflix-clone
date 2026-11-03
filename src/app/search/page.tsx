@@ -1,76 +1,107 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Search as SearchIcon, Film, Tv, Loader2, Sparkles, Play } from "lucide-react";
 import MovieCard, { MovieCardData } from "@/components/MovieCard";
 import MoviePlayerModal from "@/components/MoviePlayerModal";
 import { MOVIES_DATABASE } from "@/data/movies";
 
-export default function SearchPage() {
-  const [query, setQuery] = useState("");
+const GENRES = [
+  "All",
+  "Anime",
+  "Action",
+  "Sci-Fi",
+  "Drama",
+  "Crime",
+  "Comedy",
+  "Animation",
+  "Thriller",
+  "Adventure",
+  "Horror",
+];
+
+function SearchContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const urlQuery = searchParams.get("q") || "";
+
+  const [query, setQuery] = useState(urlQuery);
   const [selectedType, setSelectedType] = useState<"all" | "movie" | "tv">("all");
   const [selectedGenre, setSelectedGenre] = useState("All");
   const [searchResults, setSearchResults] = useState<MovieCardData[]>(MOVIES_DATABASE);
   const [isLoading, setIsLoading] = useState(false);
 
-  const genres = [
-    "All",
-    "Action",
-    "Sci-Fi",
-    "Drama",
-    "Crime",
-    "Comedy",
-    "Animation",
-    "Thriller",
-    "Adventure",
-    "Horror",
-  ];
+  // Sync state if URL search query changes
+  useEffect(() => {
+    if (urlQuery !== query) {
+      setQuery(urlQuery);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlQuery]);
+
+  const executeSearch = useCallback(
+    async (q: string, type: "all" | "movie" | "tv") => {
+      const trimmed = q.trim();
+      if (!trimmed) {
+        let items = MOVIES_DATABASE;
+        if (type === "movie") items = items.filter((m) => m.type !== "tv");
+        if (type === "tv") items = items.filter((m) => m.type === "tv");
+        setSearchResults(items);
+        setIsLoading(false);
+        return;
+      }
+
+      setIsLoading(true);
+      try {
+        const typeParam = type === "all" ? "" : `&type=${type}`;
+        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}${typeParam}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.results)) {
+            setSearchResults(data.results);
+          }
+        }
+      } catch (err) {
+        console.error("Search fetch failed:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    []
+  );
+
+  // Debounced search trigger & update URL
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      executeSearch(query, selectedType);
+      // Optional: keep URL in sync without full reload
+      if (query.trim() && query.trim() !== urlQuery) {
+        router.replace(`/search?q=${encodeURIComponent(query.trim())}`, { scroll: false });
+      }
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [query, selectedType, executeSearch, router, urlQuery]);
 
   // Check if user input is an exact TMDB ID or IMDb ID
   const isDirectId = /^\d+$/.test(query.trim()) || /^tt\d+$/i.test(query.trim());
 
-  const executeSearch = useCallback(async (q: string, type: "all" | "movie" | "tv") => {
-    const trimmed = q.trim();
-    if (!trimmed) {
-      // Reset to local database filtered by type
-      let items = MOVIES_DATABASE;
-      if (type === "movie") items = items.filter((m) => m.type !== "tv");
-      if (type === "tv") items = items.filter((m) => m.type === "tv");
-      setSearchResults(items);
-      setIsLoading(false);
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      const typeParam = type === "all" ? "" : `&type=${type}`;
-      const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}${typeParam}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.results)) {
-          setSearchResults(data.results);
-        }
-      }
-    } catch (err) {
-      console.error("Search fetch failed:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  // Debounced search trigger
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      executeSearch(query, selectedType);
-    }, 350);
-
-    return () => clearTimeout(timer);
-  }, [query, selectedType, executeSearch]);
-
   // Apply genre filter on top of search results
   const filteredResults = searchResults.filter((movie) => {
     if (selectedGenre === "All") return true;
-    return movie.genres && movie.genres.some((g) => g.toLowerCase().includes(selectedGenre.toLowerCase()));
+    if (selectedGenre.toLowerCase() === "anime") {
+      return (
+        movie.genres &&
+        movie.genres.some(
+          (g) => g.toLowerCase() === "anime" || g.toLowerCase() === "animation"
+        )
+      );
+    }
+    return (
+      movie.genres &&
+      movie.genres.some((g) => g.toLowerCase().includes(selectedGenre.toLowerCase()))
+    );
   });
 
   return (
@@ -80,10 +111,10 @@ export default function SearchPage() {
         <div className="mb-6">
           <h1 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight flex items-center gap-3">
             <Sparkles className="w-8 h-8 text-red-500" />
-            Discover Every Movie &amp; Web Series
+            Discover Every Movie, Web Series &amp; Anime
           </h1>
           <p className="text-gray-400 text-sm mt-1">
-            Search across millions of movies, web series, and anime or stream directly by title or TMDB/IMDb ID.
+            Search across millions of movies, web series, and anime titles or stream directly by title, TMDB, or IMDb ID.
           </p>
         </div>
 
@@ -99,7 +130,7 @@ export default function SearchPage() {
             </div>
             <input
               type="text"
-              placeholder="Search any movie, web series (e.g. Breaking Bad, The Boys, Batman, Inception)..."
+              placeholder="Search any movie, series, or anime (e.g. Naruto, Batman, Stranger Things, One Piece)..."
               className="w-full bg-neutral-900 border border-neutral-700 text-white rounded-xl pl-12 pr-10 py-3.5 md:py-4 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors placeholder:text-neutral-500 text-sm md:text-base"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -107,7 +138,10 @@ export default function SearchPage() {
             />
             {query && (
               <button
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  router.replace("/search", { scroll: false });
+                }}
                 className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white"
                 title="Clear"
               >
@@ -148,14 +182,14 @@ export default function SearchPage() {
               }`}
             >
               <Tv className="w-3.5 h-3.5" />
-              Web Series
+              Web Series &amp; Anime
             </button>
           </div>
         </div>
 
         {/* Genre Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1 mb-6">
-          {genres.map((genre) => (
+          {GENRES.map((genre) => (
             <button
               key={genre}
               onClick={() => setSelectedGenre(genre)}
@@ -179,7 +213,7 @@ export default function SearchPage() {
                 Direct Title ID Detected
               </div>
               <h3 className="text-lg md:text-xl font-bold text-white">
-                Stream Title #{query.trim()} directly on Screenscape
+                Stream Title #{query.trim()} directly on NextFlix
               </h3>
               <p className="text-xs text-neutral-400">
                 Instantly load and play this title by TMDB or IMDb ID in HD.
@@ -206,7 +240,7 @@ export default function SearchPage() {
               </>
             ) : (
               <>
-                Browsing all featured movies &amp; web series (
+                Browsing all featured movies, series &amp; anime (
                 <span className="text-white font-semibold">{filteredResults.length}</span> titles)
               </>
             )}
@@ -231,7 +265,7 @@ export default function SearchPage() {
             {isLoading ? (
               <div className="flex flex-col items-center gap-3 text-neutral-400">
                 <Loader2 className="w-8 h-8 animate-spin text-red-500" />
-                <p>Searching worldwide movie &amp; web series database...</p>
+                <p>Searching worldwide database across movies, series &amp; anime...</p>
               </div>
             ) : (
               <div className="space-y-2">
@@ -239,7 +273,7 @@ export default function SearchPage() {
                   No titles found matching &quot;{query}&quot;
                 </p>
                 <p className="text-sm text-neutral-500">
-                  Try searching for Breaking Bad, Stranger Things, Inception, or enter a TMDB ID directly.
+                  Try searching for Naruto, Stranger Things, Batman, Breaking Bad, or enter a TMDB/IMDb ID directly.
                 </p>
               </div>
             )}
@@ -247,5 +281,20 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-background pt-32 flex justify-center items-center text-neutral-400">
+          <Loader2 className="w-8 h-8 animate-spin text-red-500 mr-3" />
+          <span>Loading search...</span>
+        </div>
+      }
+    >
+      <SearchContent />
+    </Suspense>
   );
 }
