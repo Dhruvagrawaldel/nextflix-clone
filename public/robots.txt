@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://nextflix-dun.vercel.app/sitemap.xml
+
