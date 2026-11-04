@@ -1,10 +1,13 @@
 import Hero from "@/components/Hero";
 import MovieRow from "@/components/MovieRow";
+import SectionRow from "@/components/SectionRow";
+import ScrollTopButton from "@/components/ScrollTopButton";
 import ContinueWatchingRow from "@/components/ContinueWatchingRow";
 import StudiosPlatformsRow from "@/components/StudiosPlatformsRow";
 import Top10Row from "@/components/Top10Row";
 import PopularGenresRow from "@/components/PopularGenresRow";
 import { MOVIES_DATABASE } from "@/data/movies";
+import { CURRENT_UPCOMING_TV_SHOWS, TRENDING_THIS_WEEK } from "@/data/featuredRows";
 
 export default function Home() {
   const featuredMovie = MOVIES_DATABASE[0]; // Interstellar
@@ -56,10 +59,24 @@ export default function Home() {
   ).slice(0, 16);
 
   return (
-    <div className="pb-24 bg-background min-h-screen">
+    <div className="pb-24 bg-[#0f0f10] min-h-screen text-foreground">
       <Hero movie={featuredMovie} />
 
-      <div className="relative z-30 flex flex-col gap-8 md:gap-10 mt-2 md:mt-4">
+      {/* Main Content Container with ~30px side padding and ~48px row gap */}
+      <div className="relative z-30 flex flex-col gap-[48px] px-4 sm:px-[30px] mt-4 md:mt-6">
+        {/* Row 1: Current & upcoming TV shows (linked section with '>' chevron) */}
+        <SectionRow
+          title="Current & upcoming TV shows"
+          href="/tv"
+          items={CURRENT_UPCOMING_TV_SHOWS}
+        />
+
+        {/* Row 2: Trending This Week (plain section, no chevron) */}
+        <SectionRow
+          title="Trending This Week"
+          items={TRENDING_THIS_WEEK}
+        />
+
         {/* Continue Watching Movies */}
         <ContinueWatchingRow
           title="Continue Watching Movies"
@@ -74,27 +91,54 @@ export default function Home() {
 
         {/* Indian & Bollywood Hits */}
         {indianBlockbusters.length > 0 && (
-          <MovieRow title="🇮🇳 Blockbuster Indian Movies &amp; Series" movies={indianBlockbusters} />
+          <MovieRow
+            title="🇮🇳 Blockbuster Indian Movies & Series"
+            href="/movies"
+            movies={indianBlockbusters}
+          />
         )}
 
         {/* Acclaimed Global Web Series */}
-        <MovieRow title="📺 Acclaimed Global Web Series" movies={webSeries} />
+        <MovieRow
+          title="📺 Acclaimed Global Web Series"
+          href="/tv"
+          movies={webSeries}
+        />
 
         {/* Popular Genres */}
         <PopularGenresRow />
 
-        {/* Trending Now */}
-        <MovieRow title="🔥 Trending Worldwide" movies={trending} />
+        {/* Trending Worldwide */}
+        <MovieRow
+          title="🔥 Trending Worldwide"
+          href="/trending"
+          movies={trending}
+        />
 
         {/* Top Rated Blockbusters */}
-        <MovieRow title="⭐ All-Time Legendary Cinema" movies={cinemaLegends} />
+        <MovieRow
+          title="⭐ All-Time Legendary Cinema"
+          href="/movies"
+          movies={cinemaLegends}
+        />
 
         {/* Action & Thrillers */}
-        <MovieRow title="💥 Action &amp; Crime Thrillers" movies={actionThrillers} />
+        <MovieRow
+          title="💥 Action & Crime Thrillers"
+          href="/movies"
+          movies={actionThrillers}
+        />
 
         {/* Sci-Fi & Anime */}
-        <MovieRow title="🌌 Sci-Fi, Fantasy &amp; Anime" movies={sciFiAnime} />
+        <MovieRow
+          title="🌌 Sci-Fi, Fantasy & Anime"
+          href="/anime"
+          movies={sciFiAnime}
+        />
       </div>
+
+      {/* Floating Scroll To Top Button */}
+      <ScrollTopButton />
     </div>
   );
 }
