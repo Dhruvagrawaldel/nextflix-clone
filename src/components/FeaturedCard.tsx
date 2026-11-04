@@ -46,7 +46,9 @@ export default function FeaturedCard({
 
   const targetHref = `/movie/${item.id}?type=${item.type || "movie"}&title=${encodeURIComponent(
     item.title
-  )}${item.posterUrl ? `&poster=${encodeURIComponent(item.posterUrl)}` : ""}${
+  )}${item.tmdbId ? `&tmdb=${encodeURIComponent(item.tmdbId)}` : ""}${
+    item.posterUrl ? `&poster=${encodeURIComponent(item.posterUrl)}` : ""
+  }${
     item.backdropUrl ? `&banner=${encodeURIComponent(item.backdropUrl)}` : ""
   }${item.year ? `&year=${item.year}` : ""}${
     item.description ? `&overview=${encodeURIComponent(item.description)}` : ""
@@ -182,3 +184,4 @@ export default function FeaturedCard({
     </>
   );
 }
+

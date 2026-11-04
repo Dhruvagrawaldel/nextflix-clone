@@ -49,7 +49,9 @@ export default function MediaCard({ item, className }: MediaCardProps) {
     item.href ||
     `/movie/${item.id}?type=${item.type || "movie"}&title=${encodeURIComponent(
       item.title
-    )}${item.posterUrl ? `&poster=${encodeURIComponent(item.posterUrl)}` : ""}${
+    )}${item.tmdbId ? `&tmdb=${encodeURIComponent(item.tmdbId)}` : ""}${
+      item.posterUrl ? `&poster=${encodeURIComponent(item.posterUrl)}` : ""
+    }${
       item.backdropUrl || item.bannerUrl
         ? `&banner=${encodeURIComponent(item.backdropUrl || item.bannerUrl || "")}`
         : ""

@@ -3,6 +3,8 @@
  * Provider: https://nxsha.screenscape.me/embed
  */
 
+import { MOVIES_DATABASE } from "@/data/movies";
+
 export interface EmbedMovieOptions {
   tmdbId?: string | number;
   imdbId?: string;
@@ -90,7 +92,31 @@ export class VideoPlayerEmbed {
     if (raw.toLowerCase().startsWith('tt')) {
       return { key: 'imdb', value: raw };
     }
-    // If it has digits, extract first contiguous digits
+    // If it's pure digits
+    if (/^\d+$/.test(raw)) {
+      return { key: 'tmdb', value: raw };
+    }
+    // Look up in MOVIES_DATABASE by id/slug or title
+    try {
+      const found = MOVIES_DATABASE.find(
+        (m) =>
+          m.id.toLowerCase() === raw.toLowerCase() ||
+          m.title.toLowerCase() === raw.toLowerCase()
+      );
+      if (found && found.tmdbId) {
+        const foundTmdb = String(found.tmdbId).trim();
+        if (foundTmdb.toLowerCase().startsWith('tt')) {
+          return { key: 'imdb', value: foundTmdb };
+        }
+        const digits = foundTmdb.match(/\d+/);
+        if (digits && digits[0]) {
+          return { key: 'tmdb', value: digits[0] };
+        }
+      }
+    } catch {
+      // fallback
+    }
+    // If it has digits anywhere, extract first contiguous digits
     const digits = raw.match(/\d+/);
     if (digits && digits[0]) {
       return { key: 'tmdb', value: digits[0] };

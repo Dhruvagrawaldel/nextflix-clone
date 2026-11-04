@@ -125,3 +125,4 @@ export const TOP_10_ITEMS: Top10Item[] = [
       "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
   },
 ];
+

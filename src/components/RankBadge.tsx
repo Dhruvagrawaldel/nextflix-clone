@@ -25,3 +25,4 @@ export default function RankBadge({ rank, className }: RankBadgeProps) {
     </div>
   );
 }
+

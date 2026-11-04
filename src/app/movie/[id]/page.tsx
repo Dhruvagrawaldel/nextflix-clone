@@ -19,6 +19,7 @@ export default async function MovieDetailsPage({
     year?: string;
     rating?: string;
     overview?: string;
+    tmdb?: string;
   }>;
 }) {
   const { id } = await params;
@@ -26,6 +27,7 @@ export default async function MovieDetailsPage({
 
   const movie = getMovieById(id, {
     title: sp.title,
+    tmdbId: sp.tmdb,
     type: sp.type === "tv" ? "tv" : sp.type === "movie" ? "movie" : undefined,
     posterUrl: sp.poster,
     bannerUrl: sp.banner || sp.poster,

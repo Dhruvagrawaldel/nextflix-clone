@@ -41,7 +41,9 @@ export default function MovieCard({ movie }: MovieCardProps) {
 
   const cardHref = `/movie/${movie.id}?type=${movie.type || "movie"}&title=${encodeURIComponent(
     movie.title
-  )}&poster=${encodeURIComponent(movie.posterUrl || "")}${
+  )}${effectiveTmdbId ? `&tmdb=${encodeURIComponent(effectiveTmdbId)}` : ""}${
+    movie.posterUrl ? `&poster=${encodeURIComponent(movie.posterUrl)}` : ""
+  }${
     movie.bannerUrl ? `&banner=${encodeURIComponent(movie.bannerUrl)}` : ""
   }${movie.year ? `&year=${movie.year}` : ""}${
     movie.description ? `&overview=${encodeURIComponent(movie.description)}` : ""
