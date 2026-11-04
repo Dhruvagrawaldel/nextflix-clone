@@ -42,3 +42,4 @@ export default function Badge({ type, showWatchNow = false, className }: BadgePr
     </div>
   );
 }
+

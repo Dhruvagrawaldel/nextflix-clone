@@ -1,13 +1,14 @@
 import Hero from "@/components/Hero";
 import MovieRow from "@/components/MovieRow";
 import SectionRow from "@/components/SectionRow";
+import Top10Row from "@/components/Top10Row";
+import PlatformRow from "@/components/PlatformRow";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import ContinueWatchingRow from "@/components/ContinueWatchingRow";
-import StudiosPlatformsRow from "@/components/StudiosPlatformsRow";
-import Top10Row from "@/components/Top10Row";
 import PopularGenresRow from "@/components/PopularGenresRow";
 import { MOVIES_DATABASE } from "@/data/movies";
 import { CURRENT_UPCOMING_TV_SHOWS, TRENDING_THIS_WEEK } from "@/data/featuredRows";
+import { TOP_10_ITEMS } from "@/data/top10Data";
 
 export default function Home() {
   const featuredMovie = MOVIES_DATABASE[0]; // Interstellar
@@ -26,9 +27,6 @@ export default function Home() {
     progress: [35, 62, 80, 15, 48, 90, 55][i],
   }));
 
-  // Top 10 TV Shows Today
-  const top10TV = MOVIES_DATABASE.filter((m) => m.type === "tv").slice(0, 10);
-
   // Trending Now
   const trending = MOVIES_DATABASE.slice(0, 16);
 
@@ -39,9 +37,6 @@ export default function Home() {
 
   // Top Web Series
   const webSeries = MOVIES_DATABASE.filter((m) => m.type === "tv");
-
-  // All Movies & Blockbusters
-  const blockbusters = MOVIES_DATABASE.filter((m) => m.type !== "tv").slice(0, 16);
 
   // Cinema Legends & Top Rated
   const cinemaLegends = MOVIES_DATABASE.filter((m) =>
@@ -64,14 +59,25 @@ export default function Home() {
 
       {/* Main Content Container with ~30px side padding and ~48px row gap */}
       <div className="relative z-30 flex flex-col gap-[48px] px-4 sm:px-[30px] mt-4 md:mt-6">
-        {/* Row 1: Current & upcoming TV shows (linked section with '>' chevron) */}
+        {/* SECTION 1: TOP 10 on NextFlix */}
+        <Top10Row
+          brandName="NextFlix"
+          items={TOP_10_ITEMS}
+        />
+
+        {/* SECTION 2: Only on {Platform} with platform switcher */}
+        <PlatformRow
+          initialPlatform="netflix"
+        />
+
+        {/* Row: Current & upcoming TV shows (linked section with '>' chevron) */}
         <SectionRow
           title="Current & upcoming TV shows"
           href="/tv"
           items={CURRENT_UPCOMING_TV_SHOWS}
         />
 
-        {/* Row 2: Trending This Week (plain section, no chevron) */}
+        {/* Row: Trending This Week (plain section, no chevron) */}
         <SectionRow
           title="Trending This Week"
           items={TRENDING_THIS_WEEK}
@@ -82,12 +88,6 @@ export default function Home() {
           title="Continue Watching Movies"
           items={continueWatching}
         />
-
-        {/* Studios & Platforms */}
-        <StudiosPlatformsRow />
-
-        {/* Top 10 TV Shows Today */}
-        <Top10Row title="Top 10 TV Shows Today" items={top10TV} />
 
         {/* Indian & Bollywood Hits */}
         {indianBlockbusters.length > 0 && (

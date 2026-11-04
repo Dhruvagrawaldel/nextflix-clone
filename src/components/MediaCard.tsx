@@ -151,3 +151,4 @@ export default function MediaCard({ item, className }: MediaCardProps) {
     </Link>
   );
 }
+
