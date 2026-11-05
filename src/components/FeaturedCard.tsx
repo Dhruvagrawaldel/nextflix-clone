@@ -80,8 +80,9 @@ export default function FeaturedCard({
               src={item.backdropUrl}
               alt={item.title}
               fill
-              sizes="(max-width: 768px) 88vw, 770px"
+              sizes="(max-width: 640px) 88vw, (max-width: 1024px) 520px, 770px"
               loading="lazy"
+              quality={70}
               onError={() => setImgError(true)}
               className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />

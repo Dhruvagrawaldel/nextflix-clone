@@ -83,8 +83,9 @@ export default function MediaCard({ item, className }: MediaCardProps) {
             src={imageSrc}
             alt={item.title}
             fill
-            sizes="(max-width: 768px) 75vw, 400px"
+            sizes="(max-width: 640px) 75vw, (max-width: 1024px) 340px, 400px"
             loading="lazy"
+            quality={70}
             onError={() => setImgError(true)}
             className="object-cover transition-opacity duration-300"
           />

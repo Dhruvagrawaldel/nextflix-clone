@@ -71,8 +71,9 @@ export default function PosterCard({ item, rank, className }: PosterCardProps) {
             src={item.posterUrl}
             alt={item.title}
             fill
-            sizes="(max-width: 768px) 220px, 250px"
+            sizes="(max-width: 640px) 220px, 250px"
             loading="lazy"
+            quality={70}
             onError={() => setImgError(true)}
             className="object-cover transition-transform duration-300"
           />

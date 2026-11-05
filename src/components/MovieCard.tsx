@@ -63,7 +63,9 @@ export default function MovieCard({ movie }: MovieCardProps) {
             src={movie.posterUrl}
             alt={movie.title}
             fill
-            sizes="(max-width: 768px) 120px, 160px"
+            sizes="(max-width: 640px) 120px, 160px"
+            loading="lazy"
+            quality={70}
             onError={() => setImgError(true)}
             className={cn(
               "object-cover rounded-lg transition-all duration-300",
