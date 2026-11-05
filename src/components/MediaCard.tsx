@@ -64,8 +64,9 @@ export default function MediaCard({ item, className }: MediaCardProps) {
   return (
     <Link
       href={targetHref}
+      aria-label={item.title}
       className={cn(
-        "group block flex-shrink-0 w-[75vw] sm:w-[340px] md:w-[400px] snap-start focus:outline-none",
+        "group block flex-shrink-0 w-[75vw] sm:w-[340px] md:w-[400px] snap-start focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[16px]",
         className
       )}
     >
@@ -121,7 +122,7 @@ export default function MediaCard({ item, className }: MediaCardProps) {
           {formattedRating && (
             <>
               <span className="inline-flex items-center gap-1 text-gray-300 font-medium">
-                <Star className="w-3.5 h-3.5 fill-current text-gray-300 shrink-0" />
+                <Star className="w-3.5 h-3.5 fill-current text-gray-300 shrink-0" aria-hidden="true" />
                 <span>{formattedRating}</span>
               </span>
               <span className="text-neutral-600 font-bold select-none">·</span>

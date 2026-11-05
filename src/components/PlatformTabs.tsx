@@ -130,14 +130,15 @@ export default function PlatformTabs({
         return (
           <button
             key={platform.id}
+            type="button"
             role="tab"
             aria-selected={isSelected}
-            aria-label={platform.name}
+            aria-label={`Select ${platform.name} platform`}
             tabIndex={0}
             onClick={() => onSelect(platform.id)}
             className={cn(
               "relative flex-shrink-0 w-13 h-13 md:w-[60px] md:h-[60px] rounded-xl cursor-pointer",
-              "flex items-center justify-center transition-all duration-200 select-none shadow-md",
+              "flex items-center justify-center transition-all duration-200 select-none shadow-md focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
               platform.bgColor,
               isSelected
                 ? "ring-2 ring-white border-2 border-white scale-105 z-10 opacity-100"

@@ -114,12 +114,15 @@ export default function AsianDramaPage() {
             />
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1" aria-label="Filter Asian drama by genre">
             {genres.map((genre) => (
               <button
                 key={genre}
+                type="button"
+                aria-pressed={selectedGenre === genre}
+                aria-label={`Filter by ${genre}`}
                 onClick={() => setSelectedGenre(genre)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                   selectedGenre === genre
                     ? "bg-pink-600 text-white shadow-md shadow-pink-600/30"
                     : "bg-neutral-800/80 text-neutral-300 hover:text-white hover:bg-neutral-700"

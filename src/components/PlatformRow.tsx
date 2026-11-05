@@ -91,17 +91,17 @@ export default function PlatformRow({
           <button
             type="button"
             onClick={() => handleScroll("left")}
-            aria-label="Scroll left"
+            aria-label={`Scroll Only on ${currentPlatformConfig.name} left`}
             className={cn(
               "hidden md:flex absolute left-2 top-[38%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/80 hover:bg-black/95 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 
@@ -126,17 +126,17 @@ export default function PlatformRow({
           <button
             type="button"
             onClick={() => handleScroll("right")}
-            aria-label="Scroll right"
+            aria-label={`Scroll Only on ${currentPlatformConfig.name} right`}
             className={cn(
               "hidden md:flex absolute right-2 top-[38%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/80 hover:bg-black/95 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 

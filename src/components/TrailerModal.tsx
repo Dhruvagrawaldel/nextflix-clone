@@ -61,10 +61,10 @@ export default function TrailerModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close trailer"
-            className="p-1.5 rounded-full bg-neutral-800 hover:bg-neutral-700 text-gray-300 hover:text-white transition-colors cursor-pointer"
+            aria-label={`Close ${title} trailer`}
+            className="p-1.5 rounded-full bg-neutral-800 hover:bg-neutral-700 text-gray-300 hover:text-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

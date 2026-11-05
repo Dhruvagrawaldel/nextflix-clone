@@ -309,39 +309,39 @@ export default function VideoPlayerEmbedComponent({
               {/* Season stepper */}
               <div className="flex items-center bg-neutral-800/90 border border-neutral-700 rounded-lg overflow-hidden text-xs">
                 <span className="px-1.5 text-neutral-400 font-medium select-none text-[11px]">S</span>
-                <button onClick={() => handleSeasonChange(season - 1)} disabled={season <= 1} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 disabled:opacity-25 transition-colors cursor-pointer"><Minus className="w-3 h-3" /></button>
-                <input type="text" value={seasonInput} onChange={(e) => handleSeasonInputChange(e.target.value)} onBlur={handleSeasonInputBlur} onKeyDown={(e) => e.key === "Enter" && handleSeasonInputBlur()} className="w-7 py-0.5 bg-neutral-900 text-white font-semibold text-center focus:outline-none focus:ring-1 focus:ring-red-500 text-xs" />
-                <button onClick={() => handleSeasonChange(season + 1)} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 transition-colors cursor-pointer"><Plus className="w-3 h-3" /></button>
+                <button type="button" aria-label="Decrease season" onClick={() => handleSeasonChange(season - 1)} disabled={season <= 1} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 disabled:opacity-25 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><Minus className="w-3 h-3" aria-hidden="true" /></button>
+                <input type="text" aria-label="Season number" value={seasonInput} onChange={(e) => handleSeasonInputChange(e.target.value)} onBlur={handleSeasonInputBlur} onKeyDown={(e) => e.key === "Enter" && handleSeasonInputBlur()} className="w-7 py-0.5 bg-neutral-900 text-white font-semibold text-center focus:outline-none focus:ring-1 focus:ring-red-500 text-xs" />
+                <button type="button" aria-label="Increase season" onClick={() => handleSeasonChange(season + 1)} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><Plus className="w-3 h-3" aria-hidden="true" /></button>
               </div>
               {/* Episode stepper */}
               <div className="flex items-center bg-neutral-800/90 border border-neutral-700 rounded-lg overflow-hidden text-xs">
                 <span className="px-1.5 text-neutral-400 font-medium select-none text-[11px]">E</span>
-                <button onClick={handlePrevEpisode} disabled={episode <= 1} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 disabled:opacity-25 transition-colors cursor-pointer"><Minus className="w-3 h-3" /></button>
-                <input type="text" value={episodeInput} onChange={(e) => handleEpisodeInputChange(e.target.value)} onBlur={handleEpisodeInputBlur} onKeyDown={(e) => e.key === "Enter" && handleEpisodeInputBlur()} className="w-7 py-0.5 bg-neutral-900 text-white font-semibold text-center focus:outline-none focus:ring-1 focus:ring-red-500 text-xs" />
-                <button onClick={handleNextEpisode} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 transition-colors cursor-pointer"><Plus className="w-3 h-3" /></button>
+                <button type="button" aria-label="Decrease episode" onClick={handlePrevEpisode} disabled={episode <= 1} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 disabled:opacity-25 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><Minus className="w-3 h-3" aria-hidden="true" /></button>
+                <input type="text" aria-label="Episode number" value={episodeInput} onChange={(e) => handleEpisodeInputChange(e.target.value)} onBlur={handleEpisodeInputBlur} onKeyDown={(e) => e.key === "Enter" && handleEpisodeInputBlur()} className="w-7 py-0.5 bg-neutral-900 text-white font-semibold text-center focus:outline-none focus:ring-1 focus:ring-red-500 text-xs" />
+                <button type="button" aria-label="Increase episode" onClick={handleNextEpisode} className="p-1 text-neutral-300 hover:text-white hover:bg-neutral-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><Plus className="w-3 h-3" aria-hidden="true" /></button>
               </div>
-              <button onClick={handlePrevEpisode} disabled={episode <= 1} className="flex items-center gap-0.5 text-xs text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 disabled:opacity-30 px-2 py-1 rounded-lg border border-neutral-700 transition-colors cursor-pointer">
-                <ChevronLeft className="w-3.5 h-3.5" /><span className="hidden sm:inline text-[11px]">Prev</span>
+              <button type="button" aria-label="Previous episode" onClick={handlePrevEpisode} disabled={episode <= 1} className="flex items-center gap-0.5 text-xs text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 disabled:opacity-30 px-2 py-1 rounded-lg border border-neutral-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none">
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" /><span className="hidden sm:inline text-[11px]">Prev</span>
               </button>
-              <button onClick={handleNextEpisode} className="flex items-center gap-0.5 text-xs text-white bg-red-600 hover:bg-red-700 px-2.5 py-1 rounded-lg transition-colors font-medium shadow-md shadow-red-600/30 cursor-pointer">
-                <span className="text-[11px]">Next Ep</span><ChevronRight className="w-3.5 h-3.5" />
+              <button type="button" aria-label="Next episode" onClick={handleNextEpisode} className="flex items-center gap-0.5 text-xs text-white bg-red-600 hover:bg-red-700 px-2.5 py-1 rounded-lg transition-colors font-medium shadow-md shadow-red-600/30 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none">
+                <span className="text-[11px]">Next Ep</span><ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-              <button onClick={() => { setPickerSeason(season); setShowEpisodePicker((p) => !p); }} className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${showEpisodePicker ? "bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30" : "bg-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-700 border-neutral-700"}`}>
-                <ListVideo className="w-3.5 h-3.5" /><span className="hidden md:inline text-[11px]">Episodes</span>
+              <button type="button" aria-label="Toggle episode picker" aria-expanded={showEpisodePicker} onClick={() => { setPickerSeason(season); setShowEpisodePicker((p) => !p); }} className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${showEpisodePicker ? "bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/30" : "bg-neutral-800 text-neutral-300 hover:text-white hover:bg-neutral-700 border-neutral-700"}`}>
+                <ListVideo className="w-3.5 h-3.5" aria-hidden="true" /><span className="hidden md:inline text-[11px]">Episodes</span>
               </button>
             </div>
           )}
           <div className="flex items-center gap-1 text-xs">
-            <Globe className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-            <select value={language} onChange={(e) => setLanguage(e.target.value)} className="bg-neutral-800 text-white text-[11px] px-2 py-1 rounded-lg border border-neutral-700 focus:outline-none focus:border-red-500 cursor-pointer">
+            <Globe className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />
+            <select aria-label="Select audio language" value={language} onChange={(e) => setLanguage(e.target.value)} className="bg-neutral-800 text-white text-[11px] px-2 py-1 rounded-lg border border-neutral-700 focus:outline-none focus:border-red-500 cursor-pointer">
               {LANGUAGES.map((lang) => <option key={lang.code} value={lang.code}>{lang.label}</option>)}
             </select>
           </div>
-          <button onClick={requestWatchHistory} className="flex items-center gap-1 text-xs text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2 py-1 rounded-lg border border-neutral-700 transition-colors cursor-pointer">
-            {historySynced ? <><CheckCircle className="w-3.5 h-3.5 text-green-400" /><span className="hidden lg:inline text-green-400 text-[11px]">Synced</span></> : <><History className="w-3.5 h-3.5 text-cyan-400" /><span className="hidden lg:inline text-[11px]">Sync</span></>}
+          <button type="button" aria-label={historySynced ? "Watch history synced" : "Sync watch history"} onClick={requestWatchHistory} className="flex items-center gap-1 text-xs text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 px-2 py-1 rounded-lg border border-neutral-700 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none">
+            {historySynced ? <><CheckCircle className="w-3.5 h-3.5 text-green-400" aria-hidden="true" /><span className="hidden lg:inline text-green-400 text-[11px]">Synced</span></> : <><History className="w-3.5 h-3.5 text-cyan-400" aria-hidden="true" /><span className="hidden lg:inline text-[11px]">Sync</span></>}
           </button>
-          <button onClick={() => setRefreshKey((k) => k + 1)} title="Reload Player" className="p-1 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /></button>
-          {onClose && <button onClick={onClose} title="Close Player" className="p-1 text-neutral-400 hover:text-white hover:bg-red-600 rounded-lg transition-colors cursor-pointer border border-neutral-700 hover:border-red-500" aria-label="Close Player"><X className="w-3.5 h-3.5" /></button>}
+          <button type="button" aria-label="Reload player" onClick={() => setRefreshKey((k) => k + 1)} title="Reload Player" className="p-1 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /></button>
+          {onClose && <button type="button" onClick={onClose} title="Close Player" className="p-1 text-neutral-400 hover:text-white hover:bg-red-600 rounded-lg transition-colors cursor-pointer border border-neutral-700 hover:border-red-500 focus-visible:ring-2 focus-visible:ring-white focus:outline-none" aria-label="Close Player"><X className="w-3.5 h-3.5" aria-hidden="true" /></button>}
         </div>
       </div>
 
@@ -354,14 +354,14 @@ export default function VideoPlayerEmbedComponent({
             <div className="flex items-center gap-3">
               {/* Season dropdown — Netflix style */}
               <div className="relative" ref={dropdownRef}>
-                <button onClick={() => setShowSeasonDropdown((p) => !p)} className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 hover:border-neutral-400 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors cursor-pointer min-w-[165px] justify-between">
+                <button type="button" aria-label="Select season" aria-expanded={showSeasonDropdown} onClick={() => setShowSeasonDropdown((p) => !p)} className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 hover:border-neutral-400 text-white text-sm font-semibold px-4 py-2 rounded-md transition-colors cursor-pointer min-w-[165px] justify-between focus-visible:ring-2 focus-visible:ring-white focus:outline-none">
                   <span>{seasonsLoading ? "Loading..." : `Season ${pickerSeason}${currentSeasonInfo ? ` (${currentEpisodeCount} EP)` : ""}`}</span>
-                  <ChevronDown className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${showSeasonDropdown ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${showSeasonDropdown ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 {showSeasonDropdown && seasons.length > 0 && (
                   <div className="absolute right-0 top-full mt-1 w-56 bg-neutral-800 border border-neutral-600 rounded-lg shadow-2xl overflow-hidden z-50">
                     {seasons.map((s) => (
-                      <button key={s.season_number} onClick={() => { setPickerSeason(s.season_number); setShowSeasonDropdown(false); }} className={`w-full text-left px-4 py-3 text-sm flex items-center justify-between transition-colors cursor-pointer ${pickerSeason === s.season_number ? "bg-white text-black font-bold" : "text-white hover:bg-neutral-700"}`}>
+                      <button key={s.season_number} type="button" aria-label={s.name || `Season ${s.season_number}`} onClick={() => { setPickerSeason(s.season_number); setShowSeasonDropdown(false); }} className={`w-full text-left px-4 py-3 text-sm flex items-center justify-between transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${pickerSeason === s.season_number ? "bg-white text-black font-bold" : "text-white hover:bg-neutral-700"}`}>
                         <span>{s.name || `Season ${s.season_number}`}</span>
                         <span className={`text-xs ${pickerSeason === s.season_number ? "text-neutral-600" : "text-neutral-400"}`}>{s.episode_count} EP</span>
                       </button>
@@ -369,7 +369,7 @@ export default function VideoPlayerEmbedComponent({
                   </div>
                 )}
               </div>
-              <button onClick={() => setShowEpisodePicker(false)} className="p-2 text-neutral-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-full transition-colors cursor-pointer"><X className="w-4 h-4" /></button>
+              <button type="button" aria-label="Close episode picker" onClick={() => setShowEpisodePicker(false)} className="p-2 text-neutral-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-full transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"><X className="w-4 h-4" aria-hidden="true" /></button>
             </div>
           </div>
 
@@ -472,10 +472,10 @@ export default function VideoPlayerEmbedComponent({
                           alert(`Downloading Season ${pickerSeason} Episode ${ep.episode_number}`);
                         }}
                         title="Download episode"
-                        aria-label={`Download episode ${ep.episode_number}`}
-                        className="w-9 h-9 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center border border-neutral-700/60 shrink-0 cursor-pointer transition-colors shadow-sm"
+                        aria-label={`Download Season ${pickerSeason} Episode ${ep.episode_number}`}
+                        className="w-9 h-9 rounded-full bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center border border-neutral-700/60 shrink-0 cursor-pointer transition-colors shadow-sm focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                       >
-                        <Download className="w-4 h-4" />
+                        <Download className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   );
@@ -487,10 +487,10 @@ export default function VideoPlayerEmbedComponent({
                 {Array.from({ length: currentEpisodeCount || 12 }, (_, i) => i + 1).map((epNum) => {
                   const isCurrent = season === pickerSeason && episode === epNum;
                   return (
-                    <button key={epNum} onClick={() => { handleEpisodeChange(epNum, pickerSeason); setShowEpisodePicker(false); }} className={`group relative p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between h-20 ${isCurrent ? "bg-red-950/60 border-red-500 text-white" : "bg-neutral-900 hover:bg-neutral-800 border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white"}`}>
+                    <button key={epNum} type="button" aria-label={`Play Episode ${epNum}`} onClick={() => { handleEpisodeChange(epNum, pickerSeason); setShowEpisodePicker(false); }} className={`group relative p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between h-20 focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${isCurrent ? "bg-red-950/60 border-red-500 text-white" : "bg-neutral-900 hover:bg-neutral-800 border-neutral-800 hover:border-neutral-700 text-neutral-300 hover:text-white"}`}>
                       <div className="flex items-center justify-between w-full">
                         <span className="text-xs font-bold font-mono">EP {epNum}</span>
-                        {isCurrent ? <span className="flex items-center gap-1 text-[10px] text-red-400 font-semibold uppercase"><span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />Playing</span> : <Play className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-red-500 transition-opacity" />}
+                        {isCurrent ? <span className="flex items-center gap-1 text-[10px] text-red-400 font-semibold uppercase"><span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" aria-hidden="true" />Playing</span> : <Play className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-red-500 transition-opacity" aria-hidden="true" />}
                       </div>
                       <span className="text-[11px] text-neutral-400 group-hover:text-neutral-200 truncate">Episode {epNum}</span>
                     </button>

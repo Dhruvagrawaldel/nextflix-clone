@@ -95,15 +95,17 @@ export default function PopularGenresRow() {
       </h2>
 
       <div className="group relative">
-        <div
+        <button
+          type="button"
+          aria-label="Scroll popular genres left"
           className={cn(
-            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center",
+            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
             !isMoved && "hidden"
           )}
           onClick={() => handleClick("left")}
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
-        </div>
+          <ChevronLeft className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
 
         <div
           ref={rowRef}
@@ -114,7 +116,8 @@ export default function PopularGenresRow() {
             <Link
               key={genre.name}
               href={`/search?genre=${encodeURIComponent(genre.name)}`}
-              className="relative flex-shrink-0 w-[110px] md:w-[140px] h-[140px] md:h-[170px] rounded-2xl overflow-hidden cursor-pointer group/genre transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-white/5"
+              aria-label={`Explore ${genre.name} genre`}
+              className="relative flex-shrink-0 w-[110px] md:w-[140px] h-[140px] md:h-[170px] rounded-2xl overflow-hidden cursor-pointer group/genre transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-white/5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
               {/* Background image */}
               <Image
@@ -141,12 +144,14 @@ export default function PopularGenresRow() {
           ))}
         </div>
 
-        <div
-          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center"
+        <button
+          type="button"
+          aria-label="Scroll popular genres right"
+          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           onClick={() => handleClick("right")}
         >
-          <ChevronRight className="w-6 h-6 text-white" />
-        </div>
+          <ChevronRight className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

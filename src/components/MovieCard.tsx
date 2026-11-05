@@ -97,26 +97,26 @@ export default function MovieCard({ movie }: MovieCardProps) {
                 setIsPlayerOpen(true);
               }}
               aria-label={`Watch ${movie.title}`}
-              className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-lg cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-lg cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              <Play className="w-3.5 h-3.5 fill-current ml-0.5" aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-              aria-label="Add to Watchlist"
-              className="w-7 h-7 rounded-full bg-neutral-800/80 border border-neutral-500 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer"
+              aria-label={`Add ${movie.title} to Watchlist`}
+              className="w-7 h-7 rounded-full bg-neutral-800/80 border border-neutral-500 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
 
             <Link
               href={cardHref}
-              aria-label="More Info"
-              className="w-7 h-7 rounded-full bg-neutral-800/80 border border-neutral-500 text-white flex items-center justify-center hover:border-white transition-colors ml-auto"
+              aria-label={`More info about ${movie.title}`}
+              className="w-7 h-7 rounded-full bg-neutral-800/80 border border-neutral-500 text-white flex items-center justify-center hover:border-white transition-colors ml-auto focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <Info className="w-3.5 h-3.5" />
+              <Info className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
 

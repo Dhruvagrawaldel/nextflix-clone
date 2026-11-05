@@ -285,18 +285,20 @@ export default function Hero({ movie: initialMovie }: HeroProps) {
           {/* Prev / Next arrows */}
           <div className="absolute inset-y-0 left-3 right-3 hidden md:flex items-center justify-between z-20 pointer-events-none">
             <button
+              type="button"
               onClick={handlePrev}
               aria-label="Previous trending movie"
-              className="pointer-events-auto p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white border border-white/10 backdrop-blur-md transition-all opacity-0 hover:opacity-100 cursor-pointer shadow-lg"
+              className="pointer-events-auto p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white border border-white/10 backdrop-blur-md transition-all opacity-0 hover:opacity-100 cursor-pointer shadow-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
             <button
+              type="button"
               onClick={handleNext}
               aria-label="Next trending movie"
-              className="pointer-events-auto p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white border border-white/10 backdrop-blur-md transition-all opacity-0 hover:opacity-100 cursor-pointer shadow-lg"
+              className="pointer-events-auto p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/70 hover:text-white border border-white/10 backdrop-blur-md transition-all opacity-0 hover:opacity-100 cursor-pointer shadow-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -333,14 +335,16 @@ export default function Hero({ movie: initialMovie }: HeroProps) {
                 <button
                   type="button"
                   onClick={() => setIsPlayingModal(true)}
-                  className="flex items-center gap-2.5 bg-white hover:bg-neutral-200 text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base transition-all transform hover:scale-105 active:scale-95 shadow-xl shadow-black/50 cursor-pointer"
+                  aria-label={`Play ${currentMovie.title}`}
+                  className="flex items-center gap-2.5 bg-white hover:bg-neutral-200 text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base transition-all transform hover:scale-105 active:scale-95 shadow-xl shadow-black/50 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
                   <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" aria-hidden="true" />
                   <span>Play</span>
                 </button>
                 <Link
                   href={`/movie/${currentMovie.id || "tenzing"}`}
-                  className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-semibold text-sm sm:text-base backdrop-blur-md transition-all border border-white/10 transform hover:scale-105 active:scale-95 cursor-pointer"
+                  aria-label={`More info about ${currentMovie.title}`}
+                  className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-5 sm:px-7 py-2.5 sm:py-3 rounded-full font-semibold text-sm sm:text-base backdrop-blur-md transition-all border border-white/10 transform hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
                   More Info
                 </Link>
@@ -351,11 +355,12 @@ export default function Hero({ movie: initialMovie }: HeroProps) {
                 {trendingList.map((item, idx) => (
                   <button
                     key={item.id}
+                    type="button"
                     role="tab"
                     onClick={() => setCurrentIndex(idx)}
                     aria-label={`Switch to ${item.title}`}
                     aria-selected={currentIndex === idx}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                       currentIndex === idx ? "w-8 bg-white" : "w-2 bg-white/30 hover:bg-white/60"
                     }`}
                   />
@@ -369,7 +374,8 @@ export default function Hero({ movie: initialMovie }: HeroProps) {
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={isMuted ? "Unmute trailer audio" : "Mute trailer audio"}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/20 bg-black/50 hover:bg-black/75 backdrop-blur-md flex items-center justify-center text-white cursor-pointer transition-transform hover:scale-110 active:scale-95 shadow-lg shadow-black/60"
+                aria-pressed={!isMuted}
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/20 bg-black/50 hover:bg-black/75 backdrop-blur-md flex items-center justify-center text-white cursor-pointer transition-transform hover:scale-110 active:scale-95 shadow-lg shadow-black/60 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
               >
                 {isMuted ? (
                   <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-300" aria-hidden="true" />

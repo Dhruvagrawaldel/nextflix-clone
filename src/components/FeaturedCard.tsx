@@ -133,17 +133,18 @@ export default function FeaturedCard({
                   "bg-white/20 hover:bg-white/30 active:bg-white/40",
                   "backdrop-blur-md border border-white/20 text-white",
                   "text-xs md:text-sm font-bold shadow-lg transition-all duration-200",
-                  "hover:scale-105 active:scale-95 cursor-pointer"
+                  "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 )}
                 aria-label={`See trailer for ${item.title}`}
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
+                <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 <span>See trailer</span>
               </button>
 
               <Link
                 href={targetHref}
-                className="text-xs text-gray-300 hover:text-white underline underline-offset-4 ml-2"
+                aria-label={`View details for ${item.title}`}
+                className="text-xs text-gray-300 hover:text-white underline underline-offset-4 ml-2 focus-visible:ring-2 focus-visible:ring-white focus:outline-none rounded"
               >
                 View details
               </Link>
@@ -162,7 +163,7 @@ export default function FeaturedCard({
             {formattedRating && (
               <>
                 <span className="inline-flex items-center gap-1 text-gray-300 font-medium">
-                  <Star className="w-3.5 h-3.5 fill-current text-gray-300 shrink-0" />
+                  <Star className="w-3.5 h-3.5 fill-current text-gray-300 shrink-0" aria-hidden="true" />
                   <span>{formattedRating}</span>
                 </span>
                 <span className="text-neutral-600 font-bold select-none">·</span>

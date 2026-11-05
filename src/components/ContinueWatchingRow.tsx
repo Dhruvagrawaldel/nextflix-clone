@@ -44,15 +44,17 @@ export default function ContinueWatchingRow({ title, items }: ContinueWatchingRo
 
       <div className="group relative">
         {/* Left Arrow */}
-        <div
+        <button
+          type="button"
+          aria-label="Scroll left"
           className={cn(
-            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center rounded-r-lg",
+            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center rounded-r-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
             !isMoved && "hidden"
           )}
           onClick={() => handleClick("left")}
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
-        </div>
+          <ChevronLeft className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
 
         {/* Scrollable Container */}
         <div
@@ -77,14 +79,16 @@ export default function ContinueWatchingRow({ title, items }: ContinueWatchingRo
                 {/* Play overlay */}
                 <div className="absolute inset-0 bg-black/0 group-hover/card:bg-black/40 transition-colors flex items-center justify-center">
                   <button
+                    type="button"
+                    aria-label={`Play ${item.title}`}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
                       setActivePlayer(item.id);
                     }}
-                    className="w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-300 hover:scale-110 shadow-2xl"
+                    className="w-12 h-12 rounded-full bg-white/90 text-black flex items-center justify-center opacity-0 group-hover/card:opacity-100 transition-all duration-300 hover:scale-110 shadow-2xl focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                   >
-                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                    <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -129,12 +133,14 @@ export default function ContinueWatchingRow({ title, items }: ContinueWatchingRo
         </div>
 
         {/* Right Arrow */}
-        <div
-          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center rounded-l-lg"
+        <button
+          type="button"
+          aria-label="Scroll right"
+          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center rounded-l-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           onClick={() => handleClick("right")}
         >
-          <ChevronRight className="w-6 h-6 text-white" />
-        </div>
+          <ChevronRight className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

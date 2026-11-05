@@ -99,16 +99,18 @@ export default async function MovieDetailsPage({
               />
             )}
             <button
-              aria-label="Add to Watchlist"
-              className="w-11 h-11 rounded-full bg-neutral-800/80 border border-neutral-600 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer"
+              type="button"
+              aria-label={`Add ${movie.title} to Watchlist`}
+              className="w-11 h-11 rounded-full bg-neutral-800/80 border border-neutral-600 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5" aria-hidden="true" />
             </button>
             <button
-              aria-label="Like"
-              className="w-11 h-11 rounded-full bg-neutral-800/80 border border-neutral-600 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer"
+              type="button"
+              aria-label={`Like ${movie.title}`}
+              className="w-11 h-11 rounded-full bg-neutral-800/80 border border-neutral-600 text-white flex items-center justify-center hover:border-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <ThumbsUp className="w-5 h-5" />
+              <ThumbsUp className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>

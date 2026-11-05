@@ -68,7 +68,7 @@ export default function SectionRow({
             <h2 className="text-[24px] md:text-[28px] font-bold text-white tracking-tight leading-tight">
               {title}
             </h2>
-            <ChevronRight className="w-5 h-5 text-[#9ca3af] transition-transform duration-200 group-hover/title:translate-x-1" />
+            <ChevronRight className="w-5 h-5 text-[#9ca3af] transition-transform duration-200 group-hover/title:translate-x-1" aria-hidden="true" />
           </Link>
         ) : (
           <h2 className="text-[24px] md:text-[28px] font-bold text-white tracking-tight leading-tight">
@@ -84,17 +84,17 @@ export default function SectionRow({
           <button
             type="button"
             onClick={() => handleScroll("left")}
-            aria-label="Scroll left"
+            aria-label={`Scroll ${title} left`}
             className={cn(
               "hidden md:flex absolute left-2 top-[38%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/75 hover:bg-black/90 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 
@@ -130,17 +130,17 @@ export default function SectionRow({
           <button
             type="button"
             onClick={() => handleScroll("right")}
-            aria-label="Scroll right"
+            aria-label={`Scroll ${title} right`}
             className={cn(
               "hidden md:flex absolute right-2 top-[38%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/75 hover:bg-black/90 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 

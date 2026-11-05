@@ -95,15 +95,17 @@ export default function Top10Row({
 
         {/* Carousel progress indicator (5 thin dashes + pause/play button) */}
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5" aria-label="Slide indicators">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Carousel slide indicators">
             {Array.from({ length: 5 }).map((_, i) => (
               <button
                 key={i}
                 type="button"
+                role="tab"
+                aria-selected={activeSlide === i}
                 onClick={() => setActiveSlide(i)}
                 aria-label={`Go to slide ${i + 1}`}
                 className={cn(
-                  "h-[2px] transition-all duration-300 rounded-full cursor-pointer",
+                  "h-[2px] transition-all duration-300 rounded-full cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
                   activeSlide === i
                     ? "w-7 bg-white"
                     : "w-4 bg-neutral-600 hover:bg-neutral-400"
@@ -115,13 +117,14 @@ export default function Top10Row({
           <button
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
-            aria-label={isPlaying ? "Pause auto-advance" : "Resume auto-advance"}
-            className="w-7 h-7 rounded-full bg-neutral-900/90 hover:bg-neutral-800 border border-white/10 text-white flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105"
+            aria-label={isPlaying ? "Pause carousel auto-advance" : "Resume carousel auto-advance"}
+            aria-pressed={isPlaying}
+            className="w-7 h-7 rounded-full bg-neutral-900/90 hover:bg-neutral-800 border border-white/10 text-white flex items-center justify-center transition-all cursor-pointer shadow-md hover:scale-105 focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           >
             {isPlaying ? (
-              <Pause className="w-3.5 h-3.5 fill-current" />
+              <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
             ) : (
-              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              <Play className="w-3.5 h-3.5 fill-current ml-0.5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -134,17 +137,17 @@ export default function Top10Row({
           <button
             type="button"
             onClick={() => handleScroll("left")}
-            aria-label="Scroll left"
+            aria-label={`Scroll ${displayTitle} left`}
             className={cn(
               "hidden md:flex absolute left-2 top-[45%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/80 hover:bg-black/95 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronLeft className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 
@@ -189,17 +192,17 @@ export default function Top10Row({
           <button
             type="button"
             onClick={() => handleScroll("right")}
-            aria-label="Scroll right"
+            aria-label={`Scroll ${displayTitle} right`}
             className={cn(
               "hidden md:flex absolute right-2 top-[45%] -translate-y-1/2 z-30",
               "w-11 h-11 rounded-full",
               "bg-black/80 hover:bg-black/95 backdrop-blur-md",
               "border border-white/15 hover:border-white/40 text-white",
               "items-center justify-center shadow-2xl transition-all duration-200",
-              "hover:scale-105 active:scale-95 cursor-pointer"
+              "hover:scale-105 active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             )}
           >
-            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" />
+            <ChevronRight className="w-6 h-6 text-white stroke-[2.2]" aria-hidden="true" />
           </button>
         )}
 

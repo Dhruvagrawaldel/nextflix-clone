@@ -60,13 +60,15 @@ export default function MoviePlayerModal({
         </div>
       ) : shouldRenderButton ? (
         <button
+          type="button"
           onClick={() => setOpen(true)}
-          className={
+          aria-label={title ? `${buttonText} - ${title}` : buttonText}
+          className={`${
             buttonClassName ||
             "flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 md:px-8 md:py-3 rounded-lg shadow-lg shadow-red-600/30 transition-all transform hover:scale-105 active:scale-95 font-bold text-sm md:text-base cursor-pointer"
-          }
+          } focus-visible:ring-2 focus-visible:ring-white focus:outline-none`}
         >
-          <Play className="w-5 h-5 fill-current" />
+          <Play className="w-5 h-5 fill-current" aria-hidden="true" />
           {buttonText}
         </button>
       ) : null}

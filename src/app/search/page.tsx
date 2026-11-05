@@ -138,12 +138,13 @@ function SearchContent() {
             />
             {query && (
               <button
+                type="button"
                 onClick={() => {
                   setQuery("");
                   router.replace("/search", { scroll: false });
                 }}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white"
-                title="Clear"
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+                aria-label="Clear search query"
               >
                 ✕
               </button>
@@ -151,10 +152,14 @@ function SearchContent() {
           </div>
 
           {/* Type Toggle: All / Movies / Web Series */}
-          <div className="flex items-center gap-1.5 bg-neutral-900 border border-neutral-800 p-1.5 rounded-xl self-start md:self-auto">
+          <div className="flex items-center gap-1.5 bg-neutral-900 border border-neutral-800 p-1.5 rounded-xl self-start md:self-auto" role="tablist" aria-label="Media types">
             <button
+              type="button"
+              role="tab"
+              aria-selected={selectedType === "all"}
+              aria-label="Show all titles"
               onClick={() => setSelectedType("all")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                 selectedType === "all"
                   ? "bg-red-600 text-white shadow-md shadow-red-600/30"
                   : "text-neutral-400 hover:text-white"
@@ -163,37 +168,48 @@ function SearchContent() {
               All Titles
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={selectedType === "movie"}
+              aria-label="Show only movies"
               onClick={() => setSelectedType("movie")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                 selectedType === "movie"
                   ? "bg-red-600 text-white shadow-md shadow-red-600/30"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
-              <Film className="w-3.5 h-3.5" />
+              <Film className="w-3.5 h-3.5" aria-hidden="true" />
               Movies
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={selectedType === "tv"}
+              aria-label="Show only web series and anime"
               onClick={() => setSelectedType("tv")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                 selectedType === "tv"
                   ? "bg-purple-600 text-white shadow-md shadow-purple-600/30"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
-              <Tv className="w-3.5 h-3.5" />
+              <Tv className="w-3.5 h-3.5" aria-hidden="true" />
               Web Series &amp; Anime
             </button>
           </div>
         </div>
 
         {/* Genre Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1 mb-6">
+        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1 mb-6" aria-label="Filter by genre">
           {GENRES.map((genre) => (
             <button
               key={genre}
+              type="button"
+              aria-pressed={selectedGenre === genre}
+              aria-label={`Filter by ${genre}`}
               onClick={() => setSelectedGenre(genre)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                 selectedGenre === genre
                   ? "bg-white text-black font-bold shadow-sm"
                   : "bg-neutral-800/80 text-neutral-300 hover:text-white hover:bg-neutral-700"

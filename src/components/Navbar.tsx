@@ -104,7 +104,8 @@ export default function Navbar() {
           {/* LEFT: 3D Ribbon 'N' Logo + NEXTFLIX Brand Text */}
           <Link
             href="/"
-            className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group select-none"
+            aria-label="NextFlix Home"
+            className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 group select-none focus-visible:ring-2 focus-visible:ring-white focus:outline-none rounded"
           >
             {/* Netflix-style 3D Folded Ribbon 'N' SVG */}
             <div className="relative w-5 h-6 sm:w-6 sm:h-7 md:w-7 md:h-8 shrink-0 transition-transform duration-200 group-hover:scale-105">
@@ -231,9 +232,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setShowSearchModal(true)}
               aria-label="Search movies and series"
-              className="text-neutral-300 hover:text-white transition-colors cursor-pointer p-0.5"
+              className="text-neutral-300 hover:text-white transition-colors cursor-pointer p-0.5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none rounded"
             >
-              <Search className="w-4 h-4 md:w-4.5 md:h-4.5" />
+              <Search className="w-4 h-4 md:w-4.5 md:h-4.5" aria-hidden="true" />
             </button>
 
             {/* Settings Gear Icon */}
@@ -241,9 +242,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setShowSettingsModal(true)}
               aria-label="Streaming settings"
-              className="text-neutral-300 hover:text-white transition-transform hover:rotate-45 duration-300 cursor-pointer p-0.5"
+              className="text-neutral-300 hover:text-white transition-transform hover:rotate-45 duration-300 cursor-pointer p-0.5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none rounded"
             >
-              <Settings className="w-4 h-4 md:w-4.5 md:h-4.5" />
+              <Settings className="w-4 h-4 md:w-4.5 md:h-4.5" aria-hidden="true" />
             </button>
 
             {/* Thin Vertical Divider */}
@@ -259,8 +260,8 @@ export default function Navbar() {
                 onClick={handleToggleAds}
                 role="switch"
                 aria-checked={adsEnabled}
-                aria-label="Toggle Advertisements"
-                className="relative flex items-center h-6 w-12 sm:w-[50px] rounded-full border border-neutral-700/90 bg-[#222226] px-1 cursor-pointer transition-colors duration-200 select-none focus:outline-none focus:ring-1 focus:ring-white/30"
+                aria-label={`Advertisements are currently ${adsEnabled ? "enabled" : "blocked"}. Click to toggle.`}
+                className="relative flex items-center h-6 w-12 sm:w-[50px] rounded-full border border-neutral-700/90 bg-[#222226] px-1 cursor-pointer transition-colors duration-200 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {adsEnabled ? (
                   <>
@@ -351,14 +352,16 @@ export default function Navbar() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
                 <div className="flex items-center gap-2 text-white font-semibold text-sm">
-                  <Search className="w-4 h-4 text-[#E50914]" />
+                  <Search className="w-4 h-4 text-[#E50914]" aria-hidden="true" />
                   <span>Search Titles, Series &amp; Anime</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowSearchModal(false)}
-                  className="text-neutral-400 hover:text-white p-1 rounded-lg"
+                  aria-label="Close search modal"
+                  className="text-neutral-400 hover:text-white p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -374,7 +377,8 @@ export default function Navbar() {
                   />
                   <button
                     type="submit"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-[#E50914] hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors"
+                    aria-label="Submit search"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-[#E50914] hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                   >
                     Search
                   </button>
@@ -387,11 +391,13 @@ export default function Navbar() {
                 {["Anime Hits", "Blockbusters", "K-Drama", "Avengers", "Top 10"].map((tag) => (
                   <button
                     key={tag}
+                    type="button"
                     onClick={() => {
                       setShowSearchModal(false);
                       router.push(`/search?q=${encodeURIComponent(tag)}`);
                     }}
-                    className="px-2.5 py-1 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white rounded-full text-xs shrink-0 transition-colors"
+                    aria-label={`Search for ${tag}`}
+                    className="px-2.5 py-1 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white rounded-full text-xs shrink-0 transition-colors focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                   >
                     {tag}
                   </button>
@@ -415,15 +421,17 @@ export default function Navbar() {
               <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
                 <div className="flex items-center gap-2">
                   <div className="p-1.5 bg-neutral-800 rounded-lg text-white">
-                    <Settings className="w-4 h-4 text-[#E50914]" />
+                    <Settings className="w-4 h-4 text-[#E50914]" aria-hidden="true" />
                   </div>
                   <h3 className="font-bold text-white text-base">Playback &amp; Site Settings</h3>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowSettingsModal(false)}
-                  className="text-neutral-400 hover:text-white p-1 rounded-lg"
+                  aria-label="Close settings modal"
+                  className="text-neutral-400 hover:text-white p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -444,9 +452,11 @@ export default function Navbar() {
                       <button
                         key={server.id}
                         type="button"
+                        aria-pressed={defaultServer === server.id}
+                        aria-label={`Select ${server.id} streaming server`}
                         onClick={() => setDefaultServer(server.id)}
                         className={cn(
-                          "p-2.5 rounded-xl border text-left transition-all",
+                          "p-2.5 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
                           defaultServer === server.id
                             ? "bg-[#E50914]/15 border-[#E50914] text-white"
                             : "bg-neutral-800/60 border-neutral-700/60 text-neutral-300 hover:bg-neutral-800"
@@ -454,7 +464,7 @@ export default function Navbar() {
                       >
                         <div className="font-semibold text-xs flex items-center justify-between">
                           <span>{server.id.split(" ")[0]}</span>
-                          {defaultServer === server.id && <Check className="w-3.5 h-3.5 text-[#E50914]" />}
+                          {defaultServer === server.id && <Check className="w-3.5 h-3.5 text-[#E50914]" aria-hidden="true" />}
                         </div>
                         <div className="text-[10px] text-neutral-400 mt-0.5">{server.desc}</div>
                       </button>
@@ -465,7 +475,7 @@ export default function Navbar() {
                 {/* Video Quality Preference */}
                 <div>
                   <label className="text-xs text-neutral-400 font-medium flex items-center gap-1.5 mb-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#E50914]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#E50914]" aria-hidden="true" />
                     Video Quality
                   </label>
                   <div className="flex gap-2">
@@ -473,9 +483,11 @@ export default function Navbar() {
                       <button
                         key={quality}
                         type="button"
+                        aria-pressed={selectedQuality === quality}
+                        aria-label={`Select ${quality} video quality`}
                         onClick={() => setSelectedQuality(quality)}
                         className={cn(
-                          "flex-1 py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center",
+                          "flex-1 py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
                           selectedQuality === quality
                             ? "bg-white text-black border-white"
                             : "bg-neutral-800/60 border-neutral-700 text-neutral-300 hover:bg-neutral-800"
@@ -490,7 +502,7 @@ export default function Navbar() {
                 {/* Audio Language Preference */}
                 <div>
                   <label className="text-xs text-neutral-400 font-medium flex items-center gap-1.5 mb-1.5">
-                    <Volume2 className="w-3.5 h-3.5 text-[#E50914]" />
+                    <Volume2 className="w-3.5 h-3.5 text-[#E50914]" aria-hidden="true" />
                     Preferred Audio
                   </label>
                   <div className="flex gap-2">
@@ -498,9 +510,11 @@ export default function Navbar() {
                       <button
                         key={lang}
                         type="button"
+                        aria-pressed={audioPref === lang}
+                        aria-label={`Select ${lang} audio`}
                         onClick={() => setAudioPref(lang)}
                         className={cn(
-                          "flex-1 py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center",
+                          "flex-1 py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
                           audioPref === lang
                             ? "bg-white text-black border-white"
                             : "bg-neutral-800/60 border-neutral-700 text-neutral-300 hover:bg-neutral-800"
@@ -515,7 +529,7 @@ export default function Navbar() {
                 {/* Ads Status Row */}
                 <div className="pt-2 border-t border-neutral-800 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Shield className={cn("w-4 h-4", adsEnabled ? "text-neutral-400" : "text-emerald-400")} />
+                    <Shield className={cn("w-4 h-4", adsEnabled ? "text-neutral-400" : "text-emerald-400")} aria-hidden="true" />
                     <div>
                       <div className="text-xs font-bold text-white">
                         Ad-Blocking Engine
@@ -528,7 +542,8 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={handleToggleAds}
-                    className="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg text-xs font-semibold"
+                    aria-label={adsEnabled ? "Turn Off Ads" : "Enable Ads"}
+                    className="px-3 py-1 bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg text-xs font-semibold focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                   >
                     {adsEnabled ? "Turn Off Ads" : "Enable Ads"}
                   </button>
@@ -539,7 +554,8 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(false)}
-                  className="px-5 py-2 bg-[#E50914] hover:bg-red-700 text-white font-bold rounded-xl text-xs transition-colors"
+                  aria-label="Save and close settings"
+                  className="px-5 py-2 bg-[#E50914] hover:bg-red-700 text-white font-bold rounded-xl text-xs transition-colors focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                 >
                   Save &amp; Close
                 </button>

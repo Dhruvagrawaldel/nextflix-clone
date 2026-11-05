@@ -179,21 +179,24 @@ export default function SeriesEpisodesSection({
         {/* "Back to Episodes" bar */}
         <div className="flex items-center justify-between mb-3 px-0.5">
           <button
+            type="button"
             onClick={handleClosePlayer}
-            className="flex items-center gap-2 text-sm font-semibold text-neutral-300 hover:text-white bg-neutral-800/80 hover:bg-neutral-700 border border-neutral-700 hover:border-neutral-500 px-4 py-2 rounded-lg transition-all cursor-pointer"
+            aria-label="Back to episodes list"
+            className="flex items-center gap-2 text-sm font-semibold text-neutral-300 hover:text-white bg-neutral-800/80 hover:bg-neutral-700 border border-neutral-700 hover:border-neutral-500 px-4 py-2 rounded-lg transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             Back to Episodes
           </button>
           <span className="text-xs text-neutral-500 font-medium">
             {title} · S{playerSeason} E{playerEpisode}
           </span>
           <button
+            type="button"
             onClick={handleClosePlayer}
-            className="w-8 h-8 rounded-full bg-neutral-800/80 border border-neutral-700 hover:bg-red-600/20 hover:border-red-500 text-neutral-400 hover:text-white flex items-center justify-center transition-all cursor-pointer"
-            aria-label="Close player"
+            className="w-8 h-8 rounded-full bg-neutral-800/80 border border-neutral-700 hover:bg-red-600/20 hover:border-red-500 text-neutral-400 hover:text-white flex items-center justify-center transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
+            aria-label="Close episode player"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -226,15 +229,18 @@ export default function SeriesEpisodesSection({
           </h2>
 
           {/* Horizontal Season Navigation Bar */}
-          <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide border-b border-neutral-800">
+          <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide border-b border-neutral-800" role="tablist" aria-label="Seasons">
             {seasons.map((s) => {
               const isActive = s.season_number === activeSeason;
               return (
                 <button
                   key={s.season_number}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Season ${s.season_number}`}
                   onClick={() => setActiveSeason(s.season_number)}
-                  className={`text-sm sm:text-base font-semibold pb-2.5 transition-all cursor-pointer whitespace-nowrap select-none ${
+                  className={`text-sm sm:text-base font-semibold pb-2.5 transition-all cursor-pointer whitespace-nowrap select-none focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
                     isActive
                       ? "text-white font-bold border-b-2 border-white"
                       : "text-neutral-400 hover:text-white border-b-2 border-transparent"
@@ -260,9 +266,10 @@ export default function SeriesEpisodesSection({
             <button
               type="button"
               onClick={handleWatchEpisode}
-              className="shrink-0 flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold text-sm px-5 py-2 rounded-lg shadow-lg shadow-red-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              aria-label={`Watch Season ${activeSeason} Episode ${selectedEpisode.episode_number}`}
+              className="shrink-0 flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold text-sm px-5 py-2 rounded-lg shadow-lg shadow-red-600/40 hover:scale-105 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
             >
-              <Play className="w-4 h-4 fill-current" />
+              <Play className="w-4 h-4 fill-current" aria-hidden="true" />
               Watch Episode
             </button>
           </div>
@@ -375,9 +382,10 @@ export default function SeriesEpisodesSection({
                           e.stopPropagation();
                           handleWatchEpisode();
                         }}
-                        className="mt-2.5 flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-1.5 rounded-lg shadow-md shadow-red-600/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                        aria-label={`Watch Season ${activeSeason} Episode ${ep.episode_number}`}
+                        className="mt-2.5 flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-1.5 rounded-lg shadow-md shadow-red-600/30 hover:scale-105 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                       >
-                        <Play className="w-3 h-3 fill-current" />
+                        <Play className="w-3 h-3 fill-current" aria-hidden="true" />
                         Watch Episode
                       </button>
                     )}
@@ -388,10 +396,10 @@ export default function SeriesEpisodesSection({
                     type="button"
                     onClick={(e) => handleDownload(e, ep)}
                     title="Download episode"
-                    aria-label={`Download episode ${ep.episode_number}`}
-                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-neutral-800/90 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center border border-neutral-700/60 shrink-0 cursor-pointer transition-colors shadow-sm"
+                    aria-label={`Download Season ${activeSeason} Episode ${ep.episode_number}`}
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-neutral-800/90 hover:bg-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center border border-neutral-700/60 shrink-0 cursor-pointer transition-colors shadow-sm focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
                   >
-                    <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                   </button>
                 </div>
               );

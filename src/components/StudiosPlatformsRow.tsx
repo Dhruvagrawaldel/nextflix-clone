@@ -101,15 +101,17 @@ export default function StudiosPlatformsRow() {
       </h2>
 
       <div className="group relative">
-        <div
+        <button
+          type="button"
+          aria-label="Scroll studios and platforms left"
           className={cn(
-            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center",
+            "absolute top-0 bottom-0 left-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
             !isMoved && "hidden"
           )}
           onClick={() => handleClick("left")}
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
-        </div>
+          <ChevronLeft className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
 
         <div
           ref={rowRef}
@@ -120,8 +122,9 @@ export default function StudiosPlatformsRow() {
             <Link
               key={platform.name}
               href={`/search?q=${encodeURIComponent(platform.name)}`}
+              aria-label={`Explore ${platform.name}`}
               className={cn(
-                "relative flex-shrink-0 w-[120px] md:w-[150px] h-[56px] md:h-[68px] rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-white/5 border border-white/10 hover:border-white/25",
+                "relative flex-shrink-0 w-[120px] md:w-[150px] h-[56px] md:h-[68px] rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-white/5 border border-white/10 hover:border-white/25 focus-visible:ring-2 focus-visible:ring-white focus:outline-none",
                 "flex items-center justify-center",
                 "bg-gradient-to-br",
                 platform.color
@@ -134,12 +137,14 @@ export default function StudiosPlatformsRow() {
           ))}
         </div>
 
-        <div
-          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center"
+        <button
+          type="button"
+          aria-label="Scroll studios and platforms right"
+          className="absolute top-0 bottom-0 right-0 z-40 w-10 cursor-pointer opacity-0 transition-opacity duration-300 hover:bg-black/60 group-hover:opacity-100 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-white focus:outline-none"
           onClick={() => handleClick("right")}
         >
-          <ChevronRight className="w-6 h-6 text-white" />
-        </div>
+          <ChevronRight className="w-6 h-6 text-white" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
