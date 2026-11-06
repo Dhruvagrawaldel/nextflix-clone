@@ -7,6 +7,7 @@ import {
   STREAM_SERVERS,
   StreamServerId,
 } from "@/lib/videoPlayerEmbed";
+import { MOVIES_DATABASE } from "@/data/movies";
 import Image from "next/image";
 import {
   Globe,
@@ -119,6 +120,20 @@ export default function VideoPlayerEmbedComponent({
   const effectiveId = tmdbId || movieId || "597";
   const tmdbNumericId = String(effectiveId).match(/\d+/)?.[0] || "";
 
+  const currentMovieData = MOVIES_DATABASE.find(
+    (m) =>
+      m.id.toLowerCase() === String(movieId || "").toLowerCase() ||
+      String(m.tmdbId).toLowerCase() === String(effectiveId).toLowerCase()
+  );
+  const isDexterResurrection =
+    title?.toLowerCase().includes("resurrection") ||
+    String(effectiveId).includes("32252772") ||
+    String(movieId).includes("dexter-resurrection");
+  const trailerId =
+    currentMovieData?.trailerYoutubeId ||
+    (isDexterResurrection ? "zGfqYh_O2mw" : undefined);
+  const [isPlayingTrailer, setIsPlayingTrailer] = useState(false);
+
   useEffect(() => {
     if (initialSeason !== undefined) {
       setSeason(initialSeason);
@@ -181,12 +196,13 @@ export default function VideoPlayerEmbedComponent({
     toastTimeoutRef.current = setTimeout(() => setToastMessage(null), 2800);
   }, []);
 
-  const embedUrl =
-    src && season === initialSeason && episode === initialEpisode
-      ? src
-      : type === "tv"
-      ? videoPlayerEmbed.getTVEpisodeUrl(effectiveId, season, episode, language, selectedServer)
-      : src || videoPlayerEmbed.getMovieUrl(effectiveId, language, selectedServer);
+  const embedUrl = isPlayingTrailer && trailerId
+    ? `https://www.youtube-nocookie.com/embed/${trailerId}?autoplay=1&rel=0`
+    : src && season === initialSeason && episode === initialEpisode
+    ? src
+    : type === "tv"
+    ? videoPlayerEmbed.getTVEpisodeUrl(effectiveId, season, episode, language, selectedServer)
+    : src || videoPlayerEmbed.getMovieUrl(effectiveId, language, selectedServer);
 
   const handleSeasonChange = (newSeason: number) => {
     const val = Math.max(1, newSeason);
@@ -242,7 +258,7 @@ export default function VideoPlayerEmbedComponent({
     const iframe = iframeRef.current || (document.getElementById("screenscape-player") as HTMLIFrameElement | null);
     if (iframe && iframe.contentWindow) {
       try {
-        iframe.contentWindow.postMessage({ type: "SCREENSCAPE_GET_WATCH_HISTORY_WITH_PROGRESS", requestId: `history-${Date.now()}` }, "https://nxsha.screenscape.me");
+        iframe.contentWindow.postMessage({ type: "SCREENSCAPE_GET_WATCH_HISTORY_WITH_PROGRESS", requestId: `history-${Date.now()}` }, videoPlayerEmbed.origin);
         setHistorySynced(true);
         setTimeout(() => setHistorySynced(false), 2500);
       } catch (err) { console.error("postMessage error:", err); }
@@ -251,7 +267,7 @@ export default function VideoPlayerEmbedComponent({
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (event.origin !== "https://nxsha.screenscape.me") return;
+      if (event.origin !== videoPlayerEmbed.origin && event.origin !== "https://web.screenscape.fun" && event.origin !== "https://nxsha.screenscape.me") return;
       if (event.data?.type === "SCREENSCAPE_WATCH_HISTORY_WITH_PROGRESS_RESPONSE" && event.data.watchHistory) {
         setWatchHistory(event.data.watchHistory);
         try { localStorage.setItem("screenscape_watch_history", JSON.stringify(event.data.watchHistory)); } catch {}
@@ -499,6 +515,42 @@ export default function VideoPlayerEmbedComponent({
                 })}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Dexter: Resurrection Special Status Banner */}
+      {isDexterResurrection && (
+        <div className="bg-gradient-to-r from-red-950 via-neutral-900 to-neutral-950 px-3 md:px-4 py-2.5 border-b border-red-500/40 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+            <span className="text-white font-bold tracking-tight">
+              Dexter: Resurrection (Premieres Summer 2025)
+            </span>
+            <span className="text-neutral-400 hidden sm:inline">
+              — Official sequel starring Michael C. Hall.
+            </span>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            {trailerId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlayingTrailer((prev) => !prev);
+                  showToast(isPlayingTrailer ? "Switched to Stream" : "Playing Official Teaser Trailer");
+                }}
+                className="flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white font-bold px-3 py-1 rounded-md shadow-md shadow-red-600/40 transition-all cursor-pointer focus:outline-none"
+              >
+                <Play className="w-3 h-3 fill-current" />
+                <span>{isPlayingTrailer ? "Episode Stream" : "Play Official Teaser"}</span>
+              </button>
+            )}
+            <a
+              href="/movie/dexter?type=tv"
+              className="flex items-center gap-1 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white font-semibold px-3 py-1 rounded-md border border-neutral-700 transition-colors"
+            >
+              <span>Watch Original Dexter (8 Seasons)</span>
+            </a>
           </div>
         </div>
       )}

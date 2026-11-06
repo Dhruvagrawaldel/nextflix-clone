@@ -1,6 +1,6 @@
 /**
  * Video Player Embed Helper (TypeScript / Next.js)
- * Provider: https://nxsha.screenscape.me/embed
+ * Provider: https://web.screenscape.fun/embed
  */
 
 import { MOVIES_DATABASE } from "@/data/movies";
@@ -221,9 +221,9 @@ export class VideoPlayerEmbed {
   public readonly baseUrl: string;
   public readonly origin: string;
 
-  constructor(baseUrl = 'https://nxsha.screenscape.me/embed') {
+  constructor(baseUrl = 'https://web.screenscape.fun/embed') {
     this.baseUrl = baseUrl;
-    this.origin = 'https://nxsha.screenscape.me';
+    this.origin = 'https://web.screenscape.fun';
   }
 
   /**
