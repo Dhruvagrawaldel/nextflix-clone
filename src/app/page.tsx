@@ -26,7 +26,7 @@ export default function Home() {
   const webSeries = MOVIES_DATABASE.filter((m) => m.type === "tv");
 
   const cinemaLegends = MOVIES_DATABASE.filter((m) =>
-    ["the-godfather","the-shawshank-redemption","the-dark-knight","pulp-fiction","fight-club","the-matrix","gladiator","interstellar","inception","parasite"].includes(m.id)
+    ["the-godfather","the-shawshank-redemption","the-dark-knight","pulp-fiction","fight-club","the-matrix","gladiator","interstellar","inception","parasite","the-social-network"].includes(m.id)
   );
 
   const actionThrillers = MOVIES_DATABASE.filter(

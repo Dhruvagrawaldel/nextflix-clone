@@ -1949,6 +1949,22 @@ export const MOVIES_DATABASE: MovieItem[] = [
     type: "movie",
     director: "Todd Phillips",
     cast: ["Joaquin Phoenix", "Lady Gaga", "Brendan Gleeson"],
+  },
+  {
+    id: "the-social-network",
+    tmdbId: 37799,
+    title: "The Social Network",
+    description: "On a fall night in 2003, Harvard undergrad and computer programming wizard Mark Zuckerberg sits at his computer and heatedly begins working on a new idea. What begins in his dorm room soon becomes a global social network and a revolution in communication.",
+    bannerUrl: "https://images.metahub.space/background/medium/tt1285016/img",
+    posterUrl: "https://images.metahub.space/poster/small/tt1285016/img",
+    year: 2010,
+    rating: "96%",
+    duration: "2h 00m",
+    genres: ["Biography", "Drama"],
+    type: "movie",
+    director: "David Fincher",
+    cast: ["Jesse Eisenberg", "Andrew Garfield", "Justin Timberlake", "Rooney Mara", "Armie Hammer"],
+    trailerYoutubeId: "lB95KLmpLR4",
   }
 ];
 
