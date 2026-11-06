@@ -49,16 +49,16 @@ export interface StreamServer {
 
 export const STREAM_SERVERS: StreamServer[] = [
   {
-    id: 'vidlink',
-    name: 'VidLink',
-    badge: 'Zero Ads',
-    description: 'Clean HD player with no popups and fast buffering',
-  },
-  {
     id: 'screenscape',
     name: 'Screenscape',
     badge: 'Hindi / Multi-Audio',
     description: 'Supports multiple audio languages including Hindi',
+  },
+  {
+    id: 'vidlink',
+    name: 'VidLink',
+    badge: 'Zero Ads',
+    description: 'Clean HD player with no popups and fast buffering',
   },
   {
     id: 'vidsrc',
@@ -131,7 +131,7 @@ export class VideoPlayerEmbed {
   public getMovieUrl(
     idOrTmdb: string | number,
     language = '',
-    server: StreamServerId = 'vidlink'
+    server: StreamServerId = 'screenscape'
   ): string {
     const { key, value } = this.resolveIdParam(idOrTmdb);
 
@@ -164,7 +164,7 @@ export class VideoPlayerEmbed {
     season = 1,
     episode = 1,
     language = '',
-    server: StreamServerId = 'vidlink'
+    server: StreamServerId = 'screenscape'
   ): string {
     const { key, value } = this.resolveIdParam(idOrTmdb);
     const s = Math.max(1, Math.floor(season));
@@ -209,7 +209,7 @@ export class VideoPlayerEmbed {
     language = '',
     width = '100%',
     height = '500px',
-    server: StreamServerId = 'vidlink'
+    server: StreamServerId = 'screenscape'
   ): string {
     const url = this.getMovieUrl(tmdbId, language, server);
     return this.generateIframe(url, width, height);
@@ -225,7 +225,7 @@ export class VideoPlayerEmbed {
     language = '',
     width = '100%',
     height = '500px',
-    server: StreamServerId = 'vidlink'
+    server: StreamServerId = 'screenscape'
   ): string {
     const url = this.getTVEpisodeUrl(tmdbId, season, episode, language, server);
     return this.generateIframe(url, width, height);

@@ -28,7 +28,7 @@ export default function Navbar() {
 
   // Settings preferences
   const [selectedQuality, setSelectedQuality] = useState("Auto (4K Ultra HD)");
-  const [defaultServer, setDefaultServer] = useState("VidLink (Zero Ads)");
+  const [defaultServer, setDefaultServer] = useState("Screenscape (Hindi / Multi-Audio)");
   const [audioPref, setAudioPref] = useState("Original (English)");
 
   const { scrollY } = useScroll();

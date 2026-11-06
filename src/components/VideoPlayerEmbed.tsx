@@ -79,7 +79,7 @@ export default function VideoPlayerEmbedComponent({
   initialSeason = 1,
   initialEpisode = 1,
   initialLanguage = "",
-  initialServer = "vidlink",
+  initialServer = "screenscape",
   className = "",
   onClose,
 }: VideoPlayerEmbedProps) {
