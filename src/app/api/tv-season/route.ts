@@ -123,6 +123,42 @@ const TMDB_OR_SLUG_TO_IMDB: Record<string, string> = {
   "110316": "tt10795658", // Alice in Borderland
   "alice-in-borderland": "tt10795658",
 
+  // Top Added Shows & Anime
+  "46298": "tt2098220", // Hunter x Hunter
+  "hunter-x-hunter": "tt2098220",
+  "114410": "tt13616990", // Chainsaw Man
+  "chainsaw-man": "tt13616990",
+  "65930": "tt5626028", // My Hero Academia
+  "my-hero-academia": "tt5626028",
+  "61374": "tt3741634", // Tokyo Ghoul
+  "tokyo-ghoul": "tt3741634",
+  "63926": "tt4508902", // One Punch Man
+  "one-punch-man": "tt4508902",
+  "86450": "tt10233448", // Vinland Saga
+  "vinland-saga": "tt10233448",
+  "30991": "tt0213338", // Cowboy Bebop
+  "cowboy-bebop": "tt0213338",
+  "42805": "tt1910272", // Steins;Gate
+  "steins-gate": "tt1910272",
+  "1398": "tt0141842", // The Sopranos
+  "the-sopranos": "tt0141842",
+  "1438": "tt0306414", // The Wire
+  "the-wire": "tt0306414",
+  "76331": "tt7660850", // Succession
+  "succession": "tt7660850",
+  "46648": "tt2356777", // True Detective
+  "true-detective": "tt2356777",
+  "42009": "tt2085059", // Black Mirror
+  "black-mirror": "tt2085059",
+  "71912": "tt5180504", // The Witcher
+  "the-witcher": "tt5180504",
+  "44217": "tt2306299", // Vikings
+  "vikings": "tt2306299",
+  "2288": "tt0455275", // Prison Break
+  "prison-break": "tt0455275",
+  "1405": "tt0773262", // Dexter
+  "dexter": "tt0773262",
+
   // Indian Series
   "84105": "tt8779836",
   "mirzapur": "tt8779836",
