@@ -28,6 +28,7 @@ import {
   Clock,
   Star,
   Download,
+  Zap,
 } from "lucide-react";
 
 interface VideoPlayerEmbedProps {
@@ -514,6 +515,55 @@ export default function VideoPlayerEmbedComponent({
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope"
           onLoad={handleIframeLoaded}
         />
+      </div>
+
+      {/* Quick Server Switcher & Stream Fallback Bar */}
+      <div className="px-3 md:px-4 py-2 bg-neutral-900/95 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="text-neutral-400 font-medium text-[11px] flex items-center gap-1 mr-1">
+            <Server className="w-3 h-3 text-red-500" /> Server:
+          </span>
+          {STREAM_SERVERS.map((srv) => {
+            const isSelected = selectedServer === srv.id;
+            return (
+              <button
+                key={srv.id}
+                type="button"
+                onClick={() => {
+                  setSelectedServer(srv.id);
+                  showToast(`Switched to ${srv.name}`);
+                }}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-white focus:outline-none ${
+                  isSelected
+                    ? "bg-red-600 text-white shadow-sm shadow-red-600/40"
+                    : "bg-neutral-800/80 text-neutral-300 hover:text-white hover:bg-neutral-700 border border-neutral-700/60"
+                }`}
+              >
+                <span>{srv.name}</span>
+                <span className={`text-[9px] ${isSelected ? "text-red-200" : "text-neutral-400"}`}>
+                  ({srv.badge})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedServer === "screenscape" && (
+          <div className="flex items-center gap-1 text-[11px] text-neutral-400">
+            <Zap className="w-3 h-3 text-amber-400 shrink-0" />
+            <span>Buffering or no source?</span>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedServer("vidlink");
+                showToast("Switched to VidLink (Fast HD)");
+              }}
+              className="text-amber-300 hover:text-amber-200 font-bold underline cursor-pointer ml-0.5 focus:outline-none"
+            >
+              Switch to VidLink
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Bottom watch history bar */}

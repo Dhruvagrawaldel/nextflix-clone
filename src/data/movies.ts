@@ -1307,7 +1307,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "resident-evil",
-    tmdbId: 35538033,
+    tmdbId: "tt35538033",
     title: "Resident Evil",
     description: "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
     bannerUrl: "https://images.metahub.space/background/medium/tt35538033/img",
@@ -1322,7 +1322,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "primetime",
-    tmdbId: 34206385,
+    tmdbId: "tt34206385",
     title: "Primetime",
     description: "A fast-paced investigative thriller following a charismatic news host whose explosive exposé threatens the highest levels of power.",
     bannerUrl: "https://images.metahub.space/background/medium/tt34206385/img",
@@ -1336,7 +1336,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "the-remarried-empress",
-    tmdbId: 39325975,
+    tmdbId: "tt39325975",
     title: "The Remarried Empress",
     description: "Navier Ellie Trovi was an empress perfect in every way. But when her husband demands a divorce, she asks for permission to remarry the rival emperor.",
     bannerUrl: "https://images.metahub.space/background/medium/tt39325975/img",
@@ -1349,7 +1349,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "bass-x-machina",
-    tmdbId: 14920596,
+    tmdbId: "tt14920596",
     title: "Bass X Machina",
     description: "A high-octane cybernetic anime following underground mech pilots fighting to reclaim their neon-lit dystopian city with bass-boosted sound weaponry.",
     bannerUrl: "https://images.metahub.space/background/medium/tt14920596/img",
@@ -1427,7 +1427,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "dexter-resurrection",
-    tmdbId: 32252772,
+    tmdbId: "tt32252772",
     title: "Dexter: Resurrection",
     description: "Dexter Morgan returns to confront dangerous new threats and grapple with his inner dark passenger.",
     bannerUrl: "https://images.metahub.space/background/medium/tt32252772/img",
@@ -1440,7 +1440,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "avengers-doomsday",
-    tmdbId: 21357150,
+    tmdbId: "tt21357150",
     title: "Avengers: Doomsday",
     description: "Earth's Mightiest Heroes confront the supreme threat of Doctor Doom across converging dimensions.",
     bannerUrl: "https://images.metahub.space/background/medium/tt21357150/img",
@@ -1453,7 +1453,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "dead-end-job",
-    tmdbId: 12642764,
+    tmdbId: "tt12642764",
     title: "Dead-End Job",
     description: "A thrilling dark comedy following two overnight retail clerks caught in a bizarre criminal conspiracy.",
     bannerUrl: "https://images.metahub.space/background/medium/tt12642764/img",
