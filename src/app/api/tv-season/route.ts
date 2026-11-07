@@ -122,6 +122,28 @@ const TMDB_OR_SLUG_TO_IMDB: Record<string, string> = {
   "all-of-us-are-dead": "tt14169960",
   "110316": "tt10795658", // Alice in Borderland
   "alice-in-borderland": "tt10795658",
+  "206586": "tt31113292", // Queen of Tears
+  "queen-of-tears": "tt31113292",
+  "215333": "tt21344706", // The Glory
+  "the-glory": "tt21344706",
+  "117376": "tt13433802", // Vincenzo
+  "vincenzo": "tt13433802",
+  "154825": "tt16906974", // Business Proposal
+  "business-proposal": "tt16906974",
+  "247885": "tt31464816", // Lovely Runner
+  "lovely-runner": "tt31464816",
+  "135157": "tt24749614", // Moving
+  "moving": "tt24749614",
+  "90447": "tt10403444", // Hotel Del Luna
+  "hotel-del-luna": "tt10403444",
+  "65942": "tt4927092", // Descendants of the Sun
+  "descendants-of-the-sun": "tt4927092",
+  "96580": "tt11612120", // Sweet Home
+  "sweet-home": "tt11612120",
+  "221851": "tt29505324", // Marry My Husband
+  "marry-my-husband": "tt29505324",
+  "153518": "tt16544640", // Twenty-Five Twenty-One
+  "twenty-five-twenty-one": "tt16544640",
 
   // Top Added Shows & Anime
   "46298": "tt2098220", // Hunter x Hunter

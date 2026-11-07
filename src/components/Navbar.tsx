@@ -444,8 +444,8 @@ export default function Navbar() {
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     {[
+                      { id: "Screenscape (Hindi / Multi-Audio)", desc: "Multi-Audio & Hindi" },
                       { id: "VidLink (Zero Ads)", desc: "Ad-free & Instant" },
-                      { id: "Screenscape (Hindi/Multi)", desc: "Multi-Audio" },
                       { id: "AutoEmbed (Fast)", desc: "Ultra low buffer" },
                       { id: "VidSrc (Global)", desc: "Full catalog" },
                     ].map((server) => (

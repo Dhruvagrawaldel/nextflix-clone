@@ -215,6 +215,61 @@ export const ID_MAPPINGS: Record<string, { tmdb?: string; imdb?: string }> = {
   "79352": { tmdb: "79352", imdb: "tt6077448" }, // Sacred Games
   "101352": { tmdb: "101352", imdb: "tt12004706" }, // Panchayat
   "132117": { tmdb: "132117", imdb: "tt18177652" }, // Farzi
+
+  // Asian Dramas
+  "206586": { tmdb: "206586", imdb: "tt31113292" }, // Queen of Tears
+  "tt31113292": { tmdb: "206586", imdb: "tt31113292" },
+  "queen-of-tears": { tmdb: "206586", imdb: "tt31113292" },
+  "215333": { tmdb: "215333", imdb: "tt21344706" }, // The Glory
+  "tt21344706": { tmdb: "215333", imdb: "tt21344706" },
+  "the-glory": { tmdb: "215333", imdb: "tt21344706" },
+  "117376": { tmdb: "117376", imdb: "tt13433802" }, // Vincenzo
+  "tt13433802": { tmdb: "117376", imdb: "tt13433802" },
+  "vincenzo": { tmdb: "117376", imdb: "tt13433802" },
+  "154825": { tmdb: "154825", imdb: "tt16906974" }, // Business Proposal
+  "tt16906974": { tmdb: "154825", imdb: "tt16906974" },
+  "business-proposal": { tmdb: "154825", imdb: "tt16906974" },
+  "247885": { tmdb: "247885", imdb: "tt31464816" }, // Lovely Runner
+  "tt31464816": { tmdb: "247885", imdb: "tt31464816" },
+  "lovely-runner": { tmdb: "247885", imdb: "tt31464816" },
+  "135157": { tmdb: "135157", imdb: "tt24749614" }, // Moving
+  "tt24749614": { tmdb: "135157", imdb: "tt24749614" },
+  "moving": { tmdb: "135157", imdb: "tt24749614" },
+  "90447": { tmdb: "90447", imdb: "tt10403444" }, // Hotel Del Luna
+  "tt10403444": { tmdb: "90447", imdb: "tt10403444" },
+  "hotel-del-luna": { tmdb: "90447", imdb: "tt10403444" },
+  "65942": { tmdb: "65942", imdb: "tt4927092" }, // Descendants of the Sun
+  "tt4927092": { tmdb: "65942", imdb: "tt4927092" },
+  "descendants-of-the-sun": { tmdb: "65942", imdb: "tt4927092" },
+  "96580": { tmdb: "96580", imdb: "tt11612120" }, // Sweet Home
+  "tt11612120": { tmdb: "96580", imdb: "tt11612120" },
+  "sweet-home": { tmdb: "96580", imdb: "tt11612120" },
+  "221851": { tmdb: "221851", imdb: "tt29505324" }, // Marry My Husband
+  "tt29505324": { tmdb: "221851", imdb: "tt29505324" },
+  "marry-my-husband": { tmdb: "221851", imdb: "tt29505324" },
+  "153518": { tmdb: "153518", imdb: "tt16544640" }, // Twenty-Five Twenty-One
+  "tt16544640": { tmdb: "153518", imdb: "tt16544640" },
+  "twenty-five-twenty-one": { tmdb: "153518", imdb: "tt16544640" },
+
+  // Blockbuster 2024 Movies
+  "917496": { tmdb: "917496", imdb: "tt2049403" }, // Beetlejuice Beetlejuice
+  "tt2049403": { tmdb: "917496", imdb: "tt2049403" },
+  "beetlejuice-beetlejuice": { tmdb: "917496", imdb: "tt2049403" },
+  "718821": { tmdb: "718821", imdb: "tt12584954" }, // Twisters
+  "tt12584954": { tmdb: "718821", imdb: "tt12584954" },
+  "twisters": { tmdb: "718821", imdb: "tt12584954" },
+  "823464": { tmdb: "823464", imdb: "tt14539740" }, // Godzilla x Kong
+  "tt14539740": { tmdb: "823464", imdb: "tt14539740" },
+  "godzilla-x-kong-the-new-empire": { tmdb: "823464", imdb: "tt14539740" },
+  "929590": { tmdb: "929590", imdb: "tt17279496" }, // Civil War
+  "tt17279496": { tmdb: "929590", imdb: "tt17279496" },
+  "civil-war": { tmdb: "929590", imdb: "tt17279496" },
+  "653346": { tmdb: "653346", imdb: "tt11384502" }, // Kingdom of Planet of Apes
+  "tt11384502": { tmdb: "653346", imdb: "tt11384502" },
+  "kingdom-of-the-planet-of-the-apes": { tmdb: "653346", imdb: "tt11384502" },
+  "533535": { tmdb: "533535", imdb: "tt6263850" }, // Deadpool & Wolverine
+  "tt6263850": { tmdb: "533535", imdb: "tt6263850" },
+  "deadpool-and-wolverine": { tmdb: "533535", imdb: "tt6263850" },
 };
 
 export class VideoPlayerEmbed {

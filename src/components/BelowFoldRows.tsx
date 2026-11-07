@@ -25,6 +25,7 @@ interface BelowFoldRowsProps {
   cinemaLegends: MovieItem[];
   actionThrillers: MovieItem[];
   sciFiAnime: MovieItem[];
+  asianDramas?: MovieItem[];
 }
 
 export default function BelowFoldRows({
@@ -38,6 +39,7 @@ export default function BelowFoldRows({
   cinemaLegends,
   actionThrillers,
   sciFiAnime,
+  asianDramas = [],
 }: BelowFoldRowsProps) {
   return (
     <div className="relative z-30 flex flex-col gap-[48px] px-4 sm:px-[30px] mt-4 md:mt-6">
@@ -74,6 +76,14 @@ export default function BelowFoldRows({
         href="/tv"
         movies={webSeries}
       />
+
+      {asianDramas && asianDramas.length > 0 && (
+        <MovieRow
+          title="🌸 Trending Asian & K-Dramas"
+          href="/asian-drama"
+          movies={asianDramas}
+        />
+      )}
 
       <PopularGenresRow />
 

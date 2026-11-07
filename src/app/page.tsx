@@ -37,6 +37,28 @@ export default function Home() {
     (m) => m.genres.includes("Sci-Fi") || m.genres.includes("Animation") || m.genres.includes("Fantasy")
   ).slice(0, 16);
 
+  const asianDramas = MOVIES_DATABASE.filter(
+    (m) =>
+      m.genres.includes("Asian Drama") ||
+      [
+        "queen-of-tears",
+        "the-glory",
+        "vincenzo",
+        "business-proposal",
+        "lovely-runner",
+        "moving",
+        "hotel-del-luna",
+        "descendants-of-the-sun",
+        "sweet-home",
+        "marry-my-husband",
+        "twenty-five-twenty-one",
+        "crash-landing-on-you",
+        "all-of-us-are-dead",
+        "alice-in-borderland",
+        "squid-game",
+      ].includes(m.id)
+  );
+
   return (
     <div className="pb-24 bg-[#0f0f10] min-h-screen text-foreground">
       {/* Hero SSR'd — LCP image has priority, trailer deferred to client */}
@@ -54,6 +76,7 @@ export default function Home() {
         cinemaLegends={cinemaLegends}
         actionThrillers={actionThrillers}
         sciFiAnime={sciFiAnime}
+        asianDramas={asianDramas}
       />
     </div>
   );
