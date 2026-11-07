@@ -5,13 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Play, Volume2, VolumeX, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import MoviePlayerModal from "@/components/MoviePlayerModal";
 import { MovieItem, MOVIES_DATABASE } from "@/data/movies";
-
-// ── Lazy-load the heavy player modal (not needed on initial render) ─
-const MoviePlayerModal = dynamic(() => import("@/components/MoviePlayerModal"), {
-  ssr: false,
-});
 
 const DEFAULT_TRENDING_CLIPS: MovieItem[] = [
   {

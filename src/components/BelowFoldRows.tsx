@@ -1,18 +1,16 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import type { MovieItem } from "@/data/movies";
 import type { MediaCardItem } from "@/components/MediaCard";
 import type { Top10Item } from "@/components/Top10Row";
 
-// ── All heavy below-fold rows lazy loaded (client-side only) ──────
-const SectionRow = dynamic(() => import("@/components/SectionRow"), { ssr: false });
-const Top10Row = dynamic(() => import("@/components/Top10Row"), { ssr: false });
-const PlatformRow = dynamic(() => import("@/components/PlatformRow"), { ssr: false });
-const MovieRow = dynamic(() => import("@/components/MovieRow"), { ssr: false });
-const ContinueWatchingRow = dynamic(() => import("@/components/ContinueWatchingRow"), { ssr: false });
-const PopularGenresRow = dynamic(() => import("@/components/PopularGenresRow"), { ssr: false });
-const ScrollTopButton = dynamic(() => import("@/components/ScrollTopButton"), { ssr: false });
+import SectionRow from "@/components/SectionRow";
+import Top10Row from "@/components/Top10Row";
+import PlatformRow from "@/components/PlatformRow";
+import MovieRow from "@/components/MovieRow";
+import ContinueWatchingRow from "@/components/ContinueWatchingRow";
+import PopularGenresRow from "@/components/PopularGenresRow";
+import ScrollTopButton from "@/components/ScrollTopButton";
 
 interface BelowFoldRowsProps {
   top10Items: Top10Item[];
