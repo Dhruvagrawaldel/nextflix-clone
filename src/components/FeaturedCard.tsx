@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { Star, Play, Film } from "lucide-react";
 import { cn } from "@/lib/utils";
 import RankBadge from "./RankBadge";
@@ -80,9 +81,11 @@ export default function FeaturedCard({
               src={item.backdropUrl}
               alt={item.title}
               fill
+              loader={item.backdropUrl.includes("image.tmdb.org") || item.backdropUrl.startsWith("/") ? tmdbLoader : undefined}
+              unoptimized={!item.backdropUrl.includes("image.tmdb.org") && !item.backdropUrl.startsWith("/")}
               sizes="(max-width: 640px) 88vw, (max-width: 1024px) 520px, 770px"
               loading="lazy"
-              quality={70}
+              quality={75}
               onError={() => setImgError(true)}
               className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Play, Plus, Info, Film } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { cn } from "@/lib/utils";
 import MoviePlayerModal from "./MoviePlayerModal";
 
@@ -63,9 +64,11 @@ export default function MovieCard({ movie }: MovieCardProps) {
             src={movie.posterUrl}
             alt={movie.title}
             fill
+            loader={movie.posterUrl.includes("image.tmdb.org") || movie.posterUrl.startsWith("/") ? tmdbLoader : undefined}
+            unoptimized={!movie.posterUrl.includes("image.tmdb.org") && !movie.posterUrl.startsWith("/")}
             sizes="(max-width: 640px) 120px, 160px"
             loading="lazy"
-            quality={70}
+            quality={75}
             onError={() => setImgError(true)}
             className={cn(
               "object-cover rounded-lg transition-all duration-300",

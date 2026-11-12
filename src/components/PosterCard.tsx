@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { Star, Film } from "lucide-react";
 import { cn } from "@/lib/utils";
 import RankBadge from "./RankBadge";
@@ -72,9 +73,11 @@ export default function PosterCard({ item, rank, className }: PosterCardProps) {
             src={item.posterUrl}
             alt={item.title}
             fill
+            loader={item.posterUrl.includes("image.tmdb.org") || item.posterUrl.startsWith("/") ? tmdbLoader : undefined}
+            unoptimized={!item.posterUrl.includes("image.tmdb.org") && !item.posterUrl.startsWith("/")}
             sizes="(max-width: 640px) 220px, 250px"
             loading="lazy"
-            quality={70}
+            quality={75}
             onError={() => setImgError(true)}
             className="object-cover transition-transform duration-300"
           />

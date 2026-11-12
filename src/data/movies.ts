@@ -1427,7 +1427,7 @@ export const MOVIES_DATABASE: MovieItem[] = [
   },
   {
     id: "dexter-resurrection",
-    tmdbId: "tt32252772",
+    tmdbId: "257065",
     title: "Dexter: Resurrection",
     description: "Dexter Morgan returns to confront dangerous new threats and grapple with his inner dark passenger in the upcoming 2025 continuation series starring Michael C. Hall.",
     bannerUrl: "https://images.metahub.space/background/medium/tt32252772/img",

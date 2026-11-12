@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Play, Volume2, VolumeX, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import MoviePlayerModal from "@/components/MoviePlayerModal";
 import { MovieItem, MOVIES_DATABASE } from "@/data/movies";
 
@@ -245,6 +246,8 @@ export default function Hero({ movie: initialMovie }: HeroProps) {
               alt={`${currentMovie.title} hero banner`}
               fill
               priority                        // fetchpriority="high" + preload
+              loader={currentMovie.bannerUrl.includes("image.tmdb.org") || currentMovie.bannerUrl.startsWith("/") ? tmdbLoader : undefined}
+              unoptimized={!currentMovie.bannerUrl.includes("image.tmdb.org") && !currentMovie.bannerUrl.startsWith("/")}
               sizes="100vw"
               quality={75}
               className={`object-cover transition-opacity duration-1000 ${

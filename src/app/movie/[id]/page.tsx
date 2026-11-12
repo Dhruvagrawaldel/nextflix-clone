@@ -1,4 +1,5 @@
 import Image from "next/image";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { Plus, ThumbsUp, Calendar, Clock, Star, Play } from "lucide-react";
 import MovieRow from "@/components/MovieRow";
 import MoviePlayerModal from "@/components/MoviePlayerModal";
@@ -51,7 +52,10 @@ export default async function MovieDetailsPage({
           alt={movie.title}
           fill
           priority
+          loader={(movie.bannerUrl || movie.posterUrl).includes("image.tmdb.org") || (movie.bannerUrl || movie.posterUrl).startsWith("/") ? tmdbLoader : undefined}
+          unoptimized={!(movie.bannerUrl || movie.posterUrl).includes("image.tmdb.org") && !(movie.bannerUrl || movie.posterUrl).startsWith("/")}
           sizes="100vw"
+          quality={75}
           className="object-cover"
         />
 

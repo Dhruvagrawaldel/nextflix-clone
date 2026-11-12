@@ -110,10 +110,12 @@ export const ID_MAPPINGS: Record<string, { tmdb?: string; imdb?: string }> = {
   "tt4644488": { tmdb: "62710", imdb: "tt4644488" },
   "dragon-ball-super": { tmdb: "62710", imdb: "tt4644488" },
 
-  // Dexter / Dexter: Resurrection
-  "32252772": { imdb: "tt32252772" },
-  "tt32252772": { imdb: "tt32252772" },
-  "dexter-resurrection": { imdb: "tt32252772" },
+  // Dexter / Dexter: Resurrection (TMDB: 257065, IMDb: tt32252772)
+  "257065": { tmdb: "257065", imdb: "tt32252772" },
+  "32252772": { tmdb: "257065", imdb: "tt32252772" },
+  "tt32252772": { tmdb: "257065", imdb: "tt32252772" },
+  "dexter-resurrection": { tmdb: "257065", imdb: "tt32252772" },
+  // Dexter (original series)
   "1405": { tmdb: "1405", imdb: "tt0773262" },
   "tt0773262": { tmdb: "1405", imdb: "tt0773262" },
   "dexter": { tmdb: "1405", imdb: "tt0773262" },

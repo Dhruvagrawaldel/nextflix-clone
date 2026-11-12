@@ -3,13 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // ── Image optimization ──────────────────────────────────────────
   images: {
-    formats: ["image/avif", "image/webp"], // prefer AVIF, fallback WebP
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920], // only needed breakpoints
-    imageSizes: [16, 32, 64, 96, 128, 256],
-    minimumCacheTTL: 86400, // 24 h CDN cache
+    formats: ["image/webp"],
+    qualities: [75],
+    minimumCacheTTL: 2592000, // 30 days CDN cache
     remotePatterns: [
-      { protocol: "https", hostname: "**" },
-      { protocol: "http", hostname: "**" },
+      { protocol: "https", hostname: "image.tmdb.org" },
+      { protocol: "https", hostname: "images.metahub.space" },
+      { protocol: "https", hostname: "episodes.metahub.space" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "img.youtube.com" },
+      { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
   },
 

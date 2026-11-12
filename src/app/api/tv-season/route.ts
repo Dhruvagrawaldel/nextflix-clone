@@ -108,7 +108,8 @@ const TMDB_OR_SLUG_TO_IMDB: Record<string, string> = {
   "fargo": "tt2802850",
   "69478": "tt2527338", // The Handmaid's Tale
   "the-handmaids-tale": "tt2527338",
-  "32252772": "tt32252772", // Dexter: Resurrection
+  "257065": "tt32252772", // Dexter: Resurrection (TMDB ID)
+  "32252772": "tt32252772", // Dexter: Resurrection (IMDb numeric)
   "dexter-resurrection": "tt32252772",
   "1668": "tt0108778", // Friends
   "friends": "tt0108778",
@@ -494,8 +495,8 @@ export async function GET(request: Request) {
     });
   }
 
-  // 5. Fallback for Dexter: Resurrection (Upcoming 2025 continuation)
-  const isDexterResurrection = imdbId === "tt32252772" || cleanId === "dexter-resurrection" || cleanId === "32252772";
+  // 5. Fallback for Dexter: Resurrection (TMDB: 257065, IMDb: tt32252772)
+  const isDexterResurrection = imdbId === "tt32252772" || cleanId === "dexter-resurrection" || cleanId === "32252772" || cleanId === "257065";
   if (isDexterResurrection) {
     if (seasonNum) {
       const episodes = [

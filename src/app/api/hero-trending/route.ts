@@ -121,7 +121,7 @@ const TRENDING_HERO_MOVIES: MovieItem[] = [
 export async function GET() {
   try {
     // Optionally query Screenscape live search for additional trending context
-    const res = await fetch("https://nxsha.screenscape.me/api/search?q=2024", {
+    const res = await fetch("https://web.screenscape.fun/api/search?q=2024", {
       headers: {
         "Accept": "application/json",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",

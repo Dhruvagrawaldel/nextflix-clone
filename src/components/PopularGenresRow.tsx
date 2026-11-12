@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { cn } from "@/lib/utils";
 
 interface GenreCardData {
@@ -124,7 +125,10 @@ export default function PopularGenresRow() {
                 src={genre.image}
                 alt={genre.name}
                 fill
+                loader={genre.image.includes("image.tmdb.org") || genre.image.startsWith("/") ? tmdbLoader : undefined}
+                unoptimized={!genre.image.includes("image.tmdb.org") && !genre.image.startsWith("/")}
                 sizes="(max-width: 768px) 110px, 140px"
+                quality={75}
                 className="object-cover transition-transform duration-500 group-hover/genre:scale-110"
               />
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { Star, Film } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Badge, { BadgeType } from "./Badge";
@@ -84,9 +85,11 @@ export default function MediaCard({ item, className }: MediaCardProps) {
             src={imageSrc}
             alt={item.title}
             fill
+            loader={imageSrc.includes("image.tmdb.org") || imageSrc.startsWith("/") ? tmdbLoader : undefined}
+            unoptimized={!imageSrc.includes("image.tmdb.org") && !imageSrc.startsWith("/")}
             sizes="(max-width: 640px) 75vw, (max-width: 1024px) 340px, 400px"
             loading="lazy"
-            quality={70}
+            quality={75}
             onError={() => setImgError(true)}
             className="object-cover transition-opacity duration-300"
           />

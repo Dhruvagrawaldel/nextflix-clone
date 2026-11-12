@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import tmdbLoader from "@/lib/tmdbLoader";
 import { cn } from "@/lib/utils";
 import MoviePlayerModal from "./MoviePlayerModal";
 
@@ -73,7 +74,10 @@ export default function ContinueWatchingRow({ title, items }: ContinueWatchingRo
                   src={item.bannerUrl}
                   alt={item.title}
                   fill
+                  loader={item.bannerUrl.includes("image.tmdb.org") || item.bannerUrl.startsWith("/") ? tmdbLoader : undefined}
+                  unoptimized={!item.bannerUrl.includes("image.tmdb.org") && !item.bannerUrl.startsWith("/")}
                   sizes="(max-width: 768px) 240px, 300px"
+                  quality={75}
                   className="object-cover transition-transform duration-500 group-hover/card:scale-105"
                 />
                 {/* Play overlay */}
@@ -97,7 +101,7 @@ export default function ContinueWatchingRow({ title, items }: ContinueWatchingRo
               <div className="w-full h-[3px] bg-neutral-700">
                 <div
                   className="h-full bg-red-600 rounded-r-full"
-                  style={{ width: `${item.progress || Math.floor(Math.random() * 70 + 10)}%` }}
+                  style={{ width: `${item.progress || ((index * 17) % 60 + 25)}%` }}
                 />
               </div>
 
