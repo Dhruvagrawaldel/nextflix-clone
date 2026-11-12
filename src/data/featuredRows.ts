@@ -102,6 +102,19 @@ export const CURRENT_UPCOMING_TV_SHOWS: MediaCardItem[] = [
 
 export const TRENDING_THIS_WEEK: MediaCardItem[] = [
   {
+    id: "ramayana-part-1",
+    tmdbId: 656908,
+    title: "Ramayana: Part 1",
+    backdropUrl: "https://images.metahub.space/background/medium/tt27988879/img",
+    rating: 9.6,
+    year: 2026,
+    type: "movie",
+    badge: "none",
+    showWatchNow: true,
+    description:
+      "The epic mythological saga of Prince Rama's righteousness, exile, and the monumental battle against demon king Ravana.",
+  },
+  {
     id: "resident-evil",
     tmdbId: 35538033,
     title: "Resident Evil",

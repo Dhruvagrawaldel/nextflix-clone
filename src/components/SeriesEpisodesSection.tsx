@@ -315,6 +315,8 @@ export default function SeriesEpisodesSection({
                         src={ep.still_path}
                         alt={ep.name}
                         fill
+                        unoptimized
+                        quality={75}
                         sizes="180px"
                         className={`object-cover transition-transform duration-300 ${
                           isSelected ? "scale-105" : "group-hover:scale-105"

@@ -267,7 +267,7 @@ export default function VideoPlayerEmbedComponent({
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (event.origin !== videoPlayerEmbed.origin && event.origin !== "https://web.screenscape.fun" && event.origin !== "https://nxsha.screenscape.me") return;
+      if (event.origin !== videoPlayerEmbed.origin && event.origin !== "https://web.screenscape.fun") return;
       if (event.data?.type === "SCREENSCAPE_WATCH_HISTORY_WITH_PROGRESS_RESPONSE" && event.data.watchHistory) {
         setWatchHistory(event.data.watchHistory);
         try { localStorage.setItem("screenscape_watch_history", JSON.stringify(event.data.watchHistory)); } catch {}
@@ -421,6 +421,8 @@ export default function VideoPlayerEmbedComponent({
                             src={ep.still_path}
                             alt={ep.name}
                             fill
+                            unoptimized
+                            quality={75}
                             sizes="150px"
                             className="object-cover group-hover:scale-105 transition-all duration-300"
                           />

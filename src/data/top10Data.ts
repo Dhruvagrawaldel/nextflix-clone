@@ -2,6 +2,20 @@ import { Top10Item } from "@/components/Top10Row";
 
 export const TOP_10_ITEMS: Top10Item[] = [
   {
+    id: "ramayana-part-1",
+    tmdbId: 656908,
+    title: "Ramayana: Part 1",
+    backdropUrl: "https://images.metahub.space/background/medium/tt27988879/img",
+    posterUrl: "https://upload.wikimedia.org/wikipedia/en/4/48/Ramayana_Part_1_%28poster%29.jpg",
+    rating: 9.6,
+    year: 2026,
+    type: "movie",
+    cast: ["Ranbir Kapoor", "Sai Pallavi", "Yash", "Sunny Deol", "Ravi Dubey"],
+    description:
+      "In ancient Ayodhya, virtuous Prince Rama embarks on a monumental journey of righteousness, honor, and destiny alongside Sita and Lakshman, setting the stage for an epic confrontation against demon king Ravana.",
+    trailerYoutubeId: "8HiWKbDTc7w",
+  },
+  {
     id: "resident-evil",
     tmdbId: 35538033,
     title: "Resident Evil",

@@ -120,6 +120,13 @@ export const ID_MAPPINGS: Record<string, { tmdb?: string; imdb?: string }> = {
   "tt0773262": { tmdb: "1405", imdb: "tt0773262" },
   "dexter": { tmdb: "1405", imdb: "tt0773262" },
 
+  // Ramayana: Part 1 (TMDB: 656908, IMDb: tt27988879)
+  "656908": { tmdb: "656908", imdb: "tt27988879" },
+  "tt27988879": { tmdb: "656908", imdb: "tt27988879" },
+  "27988879": { tmdb: "656908", imdb: "tt27988879" },
+  "ramayana-part-1": { tmdb: "656908", imdb: "tt27988879" },
+  "ramayana": { tmdb: "656908", imdb: "tt27988879" },
+
   // Resident Evil
   "35538033": { imdb: "tt35538033" },
   "tt35538033": { imdb: "tt35538033" },

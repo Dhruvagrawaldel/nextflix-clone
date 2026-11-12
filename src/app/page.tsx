@@ -20,7 +20,7 @@ export default function Home() {
   const trending = MOVIES_DATABASE.slice(0, 16);
 
   const indianBlockbusters = MOVIES_DATABASE.filter((m) =>
-    ["baththa","jawan","rrr","animal","kgf-chapter-2","3-idiots","dangal","baahubali-2","mirzapur","sacred-games","panchayat","farzi"].includes(m.id)
+    ["ramayana-part-1","baththa","jawan","rrr","animal","kgf-chapter-2","3-idiots","dangal","baahubali-2","mirzapur","sacred-games","panchayat","farzi"].includes(m.id)
   );
 
   const webSeries = MOVIES_DATABASE.filter((m) => m.type === "tv");
