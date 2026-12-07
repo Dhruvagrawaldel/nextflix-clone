@@ -37,6 +37,7 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased dark`}
     >
       <head>
+        <script src="https://quge5.com/88/tag.min.js" data-zone="321797" async data-cfasync="false"></script>
         {/* ── Preconnect: only origins we actually hit early ─────── */}
         <link rel="preconnect" href="https://image.tmdb.org" />
         <link rel="preconnect" href="https://images.unsplash.com" />
