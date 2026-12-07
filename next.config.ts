@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
 
   // ── Tree-shaking for heavy icon / utility libs ───────────────────
   experimental: {
+    agentUpgrade: "security",
     optimizePackageImports: [
       "lucide-react",
       "framer-motion",
