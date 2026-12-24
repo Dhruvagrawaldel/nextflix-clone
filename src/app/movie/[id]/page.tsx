@@ -6,6 +6,40 @@ import MoviePlayerModal from "@/components/MoviePlayerModal";
 import SeriesEpisodesSection from "@/components/SeriesEpisodesSection";
 import WatchNowScrollButton from "@/components/WatchNowScrollButton";
 import { getMovieById, MOVIES_DATABASE } from "@/data/movies";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const movie = MOVIES_DATABASE.find(
+    (m) => m.id.toLowerCase() === id.toLowerCase()
+  );
+  if (!movie) {
+    // Search-param / unknown titles are not indexable catalog pages.
+    return { title: "Title", robots: { index: false, follow: true } };
+  }
+  const kind = movie.type === "tv" ? "Web Series" : "Movie";
+  const title = `${movie.title} (${movie.year}) ${kind} — Cast, Storyline Aur OTT Info`;
+  const description = movie.description.slice(0, 155);
+  const url = `${SITE_URL}/movie/${movie.id}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: movie.type === "tv" ? "video.tv_show" : "video.movie",
+      images: movie.posterUrl ? [{ url: movie.posterUrl }] : undefined,
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default async function MovieDetailsPage({
   params,
@@ -37,12 +71,44 @@ export default async function MovieDetailsPage({
     rating: sp.rating,
   });
 
-  const similarMovies = MOVIES_DATABASE.filter((m) => m.id !== movie.id).slice(0, 8);
+  const similarMovies = MOVIES_DATABASE.filter((m) => m.id !== movie.id)
+    .map((m) => ({
+      movie: m,
+      score: m.genres.filter((g) => movie.genres.includes(g)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map((entry) => entry.movie);
 
   const isTvSeries = movie.type === "tv";
 
   return (
     <div className="min-h-screen bg-background pb-20 flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": movie.type === "tv" ? "TVSeries" : "Movie",
+            name: movie.title,
+            description: movie.description,
+            image: movie.posterUrl,
+            url: `${SITE_URL}/movie/${movie.id}`,
+            genre: movie.genres,
+            ...(movie.director
+              ? { director: { "@type": "Person", name: movie.director } }
+              : {}),
+            ...(movie.cast?.length
+              ? {
+                  actor: movie.cast.map((name) => ({
+                    "@type": "Person",
+                    name,
+                  })),
+                }
+              : {}),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Banner Section */}
       <div className="relative w-full h-[60vh] md:h-[75vh] overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent z-10" />
