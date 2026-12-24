@@ -3,6 +3,8 @@ import BelowFoldRows from "@/components/BelowFoldRows";
 import { MOVIES_DATABASE } from "@/data/movies";
 import { CURRENT_UPCOMING_TV_SHOWS, TRENDING_THIS_WEEK } from "@/data/featuredRows";
 import { TOP_10_ITEMS } from "@/data/top10Data";
+import { ARTICLES } from "@/data/articles";
+import Link from "next/link";
 
 export default function Home() {
   const featuredMovie = MOVIES_DATABASE[0];
@@ -78,6 +80,23 @@ export default function Home() {
         sciFiAnime={sciFiAnime}
         asianDramas={asianDramas}
       />
+
+      {/* Latest articles — internal linking to editorial pages */}
+      <section className="mx-auto w-full max-w-6xl px-4 py-12 md:px-10">
+        <h2 className="text-2xl font-bold text-white">Latest Reviews Aur OTT Updates</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {ARTICLES.slice(0, 4).map((a) => (
+            <article key={`${a.section}/${a.slug}`} className="rounded-xl border border-white/10 bg-neutral-900/60 p-5">
+              <h3 className="text-lg font-bold text-white">
+                <Link href={`/${a.section}/${a.slug}`} className="hover:underline">
+                  {a.h1}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm text-gray-400">{a.metaDescription}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
