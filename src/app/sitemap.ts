@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { MOVIES_DATABASE } from "@/data/movies";
+import { ARTICLES } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -11,7 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/anime`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/animation`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/asian-drama`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/review`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/ott`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/explained`, changeFrequency: "weekly", priority: 0.8 },
   ];
+
+  const articleRoutes: MetadataRoute.Sitemap = ARTICLES.map((a) => ({
+    url: `${SITE_URL}/${a.section}/${a.slug}`,
+    lastModified: a.updatedAt,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   const seen = new Set<string>();
   const movieRoutes: MetadataRoute.Sitemap = [];
@@ -25,5 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  return [...staticRoutes, ...movieRoutes];
+  return [...staticRoutes, ...articleRoutes, ...movieRoutes];
 }
