@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 // ── Load Inter (actual brand font) with display:swap ─────────────
 const inter = Inter({
@@ -15,17 +16,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NextFlix - Premium Streaming",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "NextFlix — Movies, Web Series, OTT Info Aur Reviews",
+    template: "%s | NextFlix",
+  },
   description:
-    "Watch movies, TV shows, anime and more on NextFlix — your premium streaming destination.",
-  keywords: ["streaming", "movies", "TV shows", "anime", "watch online"],
+    "Movies aur web series ki jaankari — cast, storyline, OTT release info aur reviews, Hindi aur English audience ke liye.",
+  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "NextFlix - Premium Streaming",
-    description: "Watch movies, TV shows, anime and more on NextFlix.",
+    title: "NextFlix — Movies, Web Series, OTT Info Aur Reviews",
+    description:
+      "Movies aur web series ki jaankari — cast, storyline, OTT release info aur reviews.",
     type: "website",
-    siteName: "NextFlix",
+    siteName: SITE_NAME,
+    locale: "hi_IN",
+    url: SITE_URL,
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -37,7 +46,6 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased dark`}
     >
       <head>
-        <script src="https://quge5.com/88/tag.min.js" data-zone="321797" async data-cfasync="false"></script>
         {/* ── Preconnect: only origins we actually hit early ─────── */}
         <link rel="preconnect" href="https://image.tmdb.org" />
         <link rel="preconnect" href="https://images.unsplash.com" />
